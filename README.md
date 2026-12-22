@@ -2,7 +2,7 @@
 
 Curso interactivo del modelo de tres ecuaciones (curva IS, curva de Phillips y regla monetaria) con el que se explica la política de un banco central con meta de inflación.
 
-**Abrir el curso:** https://dav243-code.github.io/laboratorio-is-pc-mr/
+**Abrir** https://dav243-code.github.io/laboratorio-is-pc-mr/
 
 ## Qué contiene
 
