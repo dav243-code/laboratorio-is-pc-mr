@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de choques IS-PC-MR</title>
+<meta name="claude:search" content="Curso interactivo del modelo de tres ecuaciones de Carlin y Soskice: curva IS, curva de Phillips, regla monetaria MR y regla de Taylor. Ocho módulos con objetivos, intuición, ecuaciones derivadas paso a paso, exploradores con deslizadores, ejemplos resueltos, errores frecuentes y preguntas con retroalimentación; laboratorio de choques de inflación, demanda y oferta animado periodo a periodo; casos del libro como la trampa de deflación, prueba final, glosario y fuentes. Macroeconomía, política monetaria y metas de inflación.">
+<meta name="description" content="Curso interactivo del modelo de tres ecuaciones (IS, curva de Phillips y regla monetaria) de Carlin y Soskice (2024): exploradores, derivaciones paso a paso y un laboratorio de choques.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="El modelo de tres ecuaciones: laboratorio de choques IS-PC-MR">
+<meta property="og:description" content="Curso interactivo del modelo de tres ecuaciones (IS, curva de Phillips y regla monetaria) de Carlin y Soskice (2024): exploradores, derivaciones paso a paso y un laboratorio de choques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);
+--ink:light-dark(#111111,#f2f2ee);
+--mut:light-dark(#56564f,#b3b3ab);
+--con:light-dark(#d8d8d4,#2b2b29);
+--soft:light-dark(#f1f1ee,#242422);
+--line:light-dark(#cdcdc8,#3e3e3b);
+--grid:light-dark(#ebebe7,#2e2e2b);
+--ax:light-dark(#8b8b84,#71716b);
+--yel:#ffe600;
+--is:light-dark(#111111,#f2f2ee);
+--pc:light-dark(#1f4fd1,#88aaff);
+--mr:light-dark(#cc1140,#ff7393);
+--redt:light-dark(#fbeef1,#33232a);
+--fis:light-dark(#0b7a5a,#55d4a8);
+--ref:light-dark(#9a9a93,#86867f);
+--ok:light-dark(#0b7a5a,#55d4a8);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-weight:500;line-height:1.1;margin:0}
+h2[tabindex]:focus{outline:none}
+p{margin:0 0 10px}
+sub,sup{font-size:.72em;line-height:0}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:3px}
+ul,ol{margin-top:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+/* cabecera y barra de módulos */
+.top{padding-block:14px 12px}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 24px}
+.hd h1{font-size:20px;font-weight:600}
+.hd p{margin:0;color:var(--mut);font-size:14px}
+nav.mb{position:sticky;top:0;z-index:6;background:var(--bg);border-block:1px solid var(--line)}
+nav.mb .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-block:5px}
+nav.mb .wrap::-webkit-scrollbar{display:none}
+nav.mb a{flex:none;display:flex;align-items:center;gap:6px;min-height:42px;padding:0 10px;border-radius:6px;text-decoration:none;font-size:15px;font-weight:500;color:var(--mut)}
+nav.mb a:hover{color:var(--ink);background:var(--soft)}
+nav.mb .n{font-variant-numeric:tabular-nums;font-size:13px}
+nav.mb a.v .ck::after{content:"✓";font-size:12px}
+nav.mb a[aria-current=page]{background:var(--ink);color:var(--bg)}
+/* módulo */
+.view{padding-block:clamp(26px,3.5vw,48px) clamp(36px,5vw,64px)}
+.mh{max-width:940px}
+.kk{font-size:15px;color:var(--mut);margin:0 0 10px}
+.mh h2{font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0 0 14px;letter-spacing:-.015em;max-width:22ch}
+.mh .lead{font-size:18px;max-width:64ch;margin:0}
+.obj{display:grid;gap:14px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.obj h3{font-size:15px;font-weight:600;margin:0 0 6px}
+.obj ul{margin:0;padding-left:20px;font-size:15px}
+.obj li{margin-bottom:4px}
+.blk{margin-top:clamp(36px,4.5vw,60px)}
+.bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px}
+.bh h3{font-size:clamp(22px,2.2vw,28px)}
+.sl{font-size:13px;color:var(--mut)}
+.prose{max-width:72ch}
+.prose p,.prose li{font-size:17px}
+.box{border-radius:8px;padding:16px 20px;max-width:80ch;margin-top:14px}
+.box .bt{display:block;font-weight:600;margin-bottom:6px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box ul{padding-left:20px}
+.box li{margin-bottom:6px}
+.int{background:var(--soft)}
+.err{background:var(--redt)}
+.err .bt{color:var(--mr)}
+.rec{background:var(--con)}
+.def{border:1px solid var(--line)}
+.big1{font-size:clamp(21px,2.3vw,27px);line-height:1.35;font-weight:500;max-width:46ch;margin:0}
+.vt{max-width:920px}
+.vt td:first-child{white-space:nowrap;font-size:18px;width:1%}
+.two{display:grid;gap:22px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start;margin-top:22px}
+.two h4{font-size:17px;font-weight:600;margin:0 0 8px}
+.two ul{padding-left:20px;margin:0;font-size:15px}
+.two li{margin-bottom:6px}
+.two p{font-size:15px}
+ol.der{list-style:none;counter-reset:d;padding:0;margin:0;display:grid;gap:20px;max-width:86ch}
+ol.der>li{counter-increment:d;position:relative;padding-left:44px;min-height:30px}
+ol.der>li::before{content:counter(d);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:600;font-size:14px}
+ol.der p{margin:0;font-size:16px}
+ol.der .dm{margin:8px 0 0}
+.eq3{display:flex;flex-wrap:wrap;gap:6px 44px;margin:8px 0 18px}
+.eq3>div{display:flex;flex-direction:column}
+.eq3 small{font-size:13px;color:var(--mut)}
+/* fórmulas */
+.tx{white-space:nowrap;font-variant-numeric:lining-nums}
+.dm{font-size:21px;margin:10px 0;padding:4px 0;overflow-x:auto;overflow-y:hidden;max-width:100%}
+.dm.lg{font-size:26px}
+.tx .bo{margin:0 .24em}
+.tx .re{margin:0 .32em}
+.tx sub,.tx sup{font-size:.68em}
+.tx .ss{display:inline-flex;flex-direction:column;vertical-align:.4em;font-size:.68em;line-height:1.02;margin-left:.04em}
+.tx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.25}
+.tx .fr>span{padding:0 .18em}
+.tx .fr>span+span{border-top:1.2px solid currentColor}
+.tx .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin-right:.2em;line-height:1.05}
+.tx .ls{font-size:.62em}
+.tx .bs{font-size:1.45em;line-height:1}
+.tx .tt{margin:0 .25em}
+.tx sub .bo,.tx sup .bo,.tx .ss .bo,.tx .ls .bo,.tx sub .re,.tx .ls .re{margin:0 .06em}
+/* exploradores */
+.ex{display:grid;gap:18px 32px;grid-template-columns:minmax(0,1fr);background:var(--soft);border-radius:8px;padding:clamp(14px,2vw,24px)}
+@media(min-width:900px){.ex{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.ex .cap{font-size:14px;color:var(--mut);margin:0 0 6px}
+.ro{background:var(--bg);border-radius:6px;padding:12px 14px;margin-top:12px;font-size:15px}
+.ro .f{font-size:17px;margin:0 0 8px;font-variant-numeric:tabular-nums}
+.ro p:last-child{margin-bottom:0}
+/* preguntas */
+.mcq{border:2px solid var(--ink);border-radius:8px;padding:16px 18px;max-width:80ch;background:var(--bg)}
+.mcq .q{font-weight:600;font-size:18px;line-height:1.35;margin:0 0 12px}
+.qn{font-size:14px;color:var(--mut);margin:0 0 4px}
+.lnk{all:unset;cursor:pointer;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:14px;margin-top:12px;display:inline-block}
+/* navegación entre módulos */
+.mnav{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(40px,5vw,64px);padding-top:20px;border-top:1px solid var(--line)}
+.mnav .nx,.cta .nx{margin-left:auto;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta .nx{margin-left:0}
+/* orientación */
+.cyc{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.cyc{grid-template-columns:minmax(0,1fr) 116px minmax(0,1fr) 116px minmax(0,1fr) 116px minmax(0,1fr)}}
+.nd{display:block;text-decoration:none;border:1.5px solid var(--ink);border-radius:8px;padding:14px 16px;background:var(--bg)}
+.nd:hover{background:var(--soft)}
+.nd .nv{font-size:30px;font-weight:600;line-height:1}
+.nd b{display:block;font-weight:600;margin-top:8px}
+.nd small{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.ar{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.35;color:var(--mut);padding:2px 4px}
+.ar::before{content:"↓";font-size:22px;line-height:1.1;color:var(--ink)}
+@media(min-width:960px){.ar::before{content:"→"}}
+.ar b{font-weight:600;color:var(--ink)}.ar.a-pc b{color:var(--pc)}.ar.a-mr b{color:var(--mr)}
+.ar i{font-style:normal}
+.back{margin-top:8px;border:1.5px dashed var(--ink);border-radius:8px;padding:10px 14px;font-size:15px;text-align:center}
+ol.route{list-style:none;padding:0;margin:0;display:grid;column-gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+ol.route li{border-top:1px solid var(--line)}
+ol.route a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:12px 0;text-decoration:none}
+ol.route .n{font-weight:600;font-variant-numeric:tabular-nums;grid-row:span 2}
+ol.route b{font-weight:600}
+ol.route small{color:var(--mut);font-size:14px;line-height:1.4}
+ol.route a:hover b{text-decoration:underline}
+.legend{display:grid;gap:10px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-width:980px}
+.legend p{margin:0;font-size:15px}
+.legend b{display:block;font-weight:600}
+/* rutina del laboratorio */
+ol.flow{list-style:none;padding:0;margin:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+ol.flow li{background:var(--soft);border-radius:8px;padding:14px 16px;font-size:15px}
+ol.flow b{display:block;font-size:17px;font-weight:600}
+ol.flow .eqn{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+ol.rt{list-style:none;display:flex;flex-wrap:wrap;gap:4px;padding:0;margin:0 0 12px}
+ol.rt li{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut);line-height:1.4}
+ol.rt li.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* laboratorio */
+.lab{display:grid;gap:24px 36px;grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "story" "pick" "traj" "par";margin-top:24px}
+.pick{grid-area:pick}.fig{grid-area:fig}.story{grid-area:story}.traj{grid-area:traj}.par{grid-area:par}
+@media(min-width:1000px){.lab{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"fig story" "fig pick" "fig traj" "fig par";align-items:start}.fig{position:sticky;top:64px}}
+.fig .cap{font-size:14px;color:var(--mut);margin:0 0 4px;max-width:70ch}
+.fig h4,.traj h4{font-size:14px;font-weight:600;color:var(--mut);margin:12px 0 0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:inherit;font-size:13px}
+.pick h3,.traj h3,.par h3{font-size:21px;margin:0 0 12px}
+.fld{margin:0 0 14px;border:0;padding:0}
+.fld legend,.fld>label,.rowl label{display:block;font-weight:600;font-size:15px;margin:0 0 6px;padding:0}
+.rowl{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rowl label{margin:0}
+output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+select{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{min-height:44px;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500;font-size:15px;display:flex;align-items:center;gap:8px;line-height:1.2}
+.seg input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+label{outline:3px solid var(--pc);outline-offset:2px}
+.seg input:disabled+label{opacity:.4;cursor:default}
+.seg.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg.big label{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px}
+.seg.big small{display:block;font-size:13px;font-weight:400;opacity:.8}
+.seg svg{width:30px;height:22px;flex:none}
+input[type=range]{width:100%;height:36px;accent-color:var(--ink);margin:0;cursor:pointer}
+input[type=range]:focus-visible{outline:3px solid var(--pc);outline-offset:2px;border-radius:4px}
+input:disabled{cursor:default}
+input[type=range]:disabled{opacity:.35}
+.hint{font-size:13px;color:var(--mut);margin:2px 0 0}
+.story{background:var(--soft);border-radius:8px;padding:clamp(16px,2vw,24px)}
+.cl{font-size:14px;margin:0 0 8px;color:var(--mut)}.cl b{color:var(--ink);font-weight:600}
+.kick{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mut);margin-bottom:10px}
+.kick b{color:var(--ink);font-weight:600}
+.story h3.sh{font-size:clamp(23px,2.2vw,29px);line-height:1.13;margin:0 0 12px}
+ol.rut{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}
+ol.rut b,.story p b{font-weight:600}
+.warn{color:var(--mr)}
+details.mth{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center;gap:6px}
+.mth .eqs-l{font-variant-numeric:tabular-nums;font-size:15px;line-height:1.6;padding-bottom:4px}
+.mth .eqs-l p{margin:0 0 4px}
+.go{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:16px}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.btn.pri{background:var(--yel);color:#111;border-color:#111;flex:1 1 160px;font-size:17px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.g:focus-visible,select:focus-visible,summary:focus-visible,.opts button:focus-visible,nav a:focus-visible,.nd:focus-visible,ol.route a:focus-visible,.lnk:focus-visible,.keys a:focus-visible{outline:3px solid var(--pc);outline-offset:2px}
+.tl{display:flex;align-items:center;gap:12px;margin-top:10px}
+.tl input{flex:1}
+.tl span{font-size:13px;color:var(--mut);white-space:nowrap}
+.sw{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:15px;cursor:pointer;min-height:44px;margin-top:4px}
+.sw input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+.sw span{color:var(--mut);font-size:14px}
+.quiz{border:2px solid var(--ink);border-radius:8px;padding:14px 16px;background:var(--bg)}
+.quiz .qk{font-size:14px;color:var(--mut);margin:0 0 4px}
+.quiz .q{font-weight:600;font-size:19px;line-height:1.3;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opts button{min-height:44px;text-align:left;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-weight:500;line-height:1.35}
+.opts button:disabled{cursor:default;opacity:.55}
+.opts button.ok{opacity:1;border:2px solid var(--ok)}
+.opts button.no{opacity:1;border:2px solid var(--mr);text-decoration:line-through}
+.fb{margin:12px 0 0}
+.fb .okt{color:var(--ok)}.fb .not{color:var(--mr)}
+.g{all:unset;cursor:help;border-bottom:1.5px dotted currentColor}
+.k-pc{color:var(--pc)}.k-mr{color:var(--mr)}.k-is{font-weight:600}
+#pop{position:absolute;z-index:20;background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.45;box-shadow:0 8px 28px #0004}
+#pop b{display:block;margin-bottom:3px;font-weight:600}
+.par details{border-top:1px solid var(--line);margin-top:4px;padding-top:2px}
+.par details[open] summary{margin-bottom:8px}
+.par .btn{margin-top:6px}
+/* gráficos */
+.gr{stroke:var(--grid);stroke-width:1}
+.ax{stroke:var(--ax);stroke-width:1.2}
+.tk{fill:var(--mut)}
+.axl{fill:var(--mut);font-weight:600}
+.lb{font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.ex .lb{stroke:var(--soft)}
+.c-is{stroke:var(--is);stroke-width:2.6;fill:none}
+.c-isf{stroke:var(--is);stroke-width:2;fill:none;opacity:.3}
+.c-isd{stroke:var(--is);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+.c-pc{stroke:var(--pc);stroke-width:2.6;fill:none}
+.c-pcf{stroke:var(--pc);stroke-width:2;fill:none;opacity:.3}
+.c-pcd{stroke:var(--pc);stroke-width:2.4;fill:none;stroke-dasharray:7 5}
+.c-mr{stroke:var(--mr);stroke-width:3;fill:none}
+.c-mrf{stroke:var(--mr);stroke-width:2;fill:none;opacity:.3}
+.c-nom{stroke:var(--mr);stroke-width:2.4;fill:none;stroke-dasharray:7 5}
+.c-gd{stroke:var(--ax);stroke-width:1.2;stroke-dasharray:3 4;fill:none}
+.c-zlb{stroke:var(--mr);stroke-width:2;stroke-dasharray:2 4;fill:none}
+.c-fis{stroke:var(--fis);stroke-width:2.4;stroke-dasharray:7 5;fill:none}
+.c-el{stroke:var(--mr);stroke-width:1.6;stroke-dasharray:4 4;fill:none;opacity:.8}
+.c-el2{stroke:var(--ax);stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+.c-tr{stroke:var(--ink);stroke-width:1.5;fill:none;opacity:.55}
+.c-int{stroke:var(--mr);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+.mk{fill:var(--ink);opacity:.7}
+.t-is{fill:var(--is)}.t-pc{fill:var(--pc)}.t-mr{fill:var(--mr)}.t-gd{fill:var(--mut)}.t-pt{fill:var(--ink)}.t-fis{fill:var(--fis)}
+.p-old{fill:var(--ink)}
+.p-cur{fill:var(--yel);stroke:#111;stroke-width:2}
+.p-tgt{fill:var(--bg);stroke:var(--mr);stroke-width:2.6}
+.p-exp{fill:var(--bg);stroke:var(--ax);stroke-width:2.2;stroke-dasharray:3 2}
+.ser{fill:none;stroke-width:2.6;stroke-linejoin:round}
+.s-pi{stroke:var(--pc)}.s-y{stroke:var(--is)}.s-r{stroke:var(--mr)}.s-i{stroke:var(--mr);stroke-dasharray:6 4;opacity:.7}
+.gh{opacity:.16}
+.s-ref{stroke:var(--ref);stroke-width:2;stroke-dasharray:5 4;fill:none}
+/* resultado, comparación y tablas */
+.an-h{font-size:clamp(26px,3vw,36px);max-width:26ch;margin:0}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 28px;border-top:2px solid var(--ink);margin-top:20px}
+.kp div{padding:16px 0 8px}
+.kp .k{font-size:15px;font-weight:600;margin:0 0 2px}
+.kp .v{font-size:clamp(36px,4.4vw,56px);font-weight:500;line-height:1.05;margin:0 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kp .d{font-size:13px;color:var(--mut);margin:0}
+.kp .rf{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+.an-n{font-size:15px;color:var(--mut);margin:14px 0 0;max-width:80ch}
+.refbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:22px}
+.refbar span{font-size:14px;color:var(--mut);flex:1 1 260px}
+.cmpb{background:var(--soft);border-radius:8px;padding:clamp(16px,2.5vw,28px)}
+.cmpb .seg{margin:6px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.nm{font-weight:600;min-width:140px}
+tr.cur td{background:var(--bg)}
+tr.cur td.nm::after{content:" · tu escenario";font-weight:400;color:var(--mut)}
+.bar{height:7px;border-radius:2px;background:var(--ink);opacity:.75;margin-top:6px;min-width:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{margin-top:16px;font-size:17px;max-width:78ch}
+#tay .big{font-size:clamp(22px,2.4vw,30px);font-weight:500;margin:0 0 6px;line-height:1.25}
+.shk td:first-child,.ptab td:first-child{font-weight:600;min-width:150px}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.case{border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.case .f{font-size:14px;color:var(--mut);margin:0}
+.case h4{font-size:21px}
+.case .q{font-size:17px;font-weight:500;margin:0}
+.case .o{font-size:15px;color:var(--mut);margin:0}
+.case details p{font-size:15px;margin:4px 0 0}
+.case .btn{margin-top:auto;align-self:flex-start}
+/* repaso */
+ol.keys{list-style:none;padding:0;margin:0;display:grid;column-gap:44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));counter-reset:k}
+ol.keys li{counter-increment:k;border-top:1px solid var(--line);padding:12px 0 12px 38px;position:relative;font-size:16px}
+ol.keys li::before{content:counter(k);position:absolute;left:0;top:10px;font-weight:600;font-size:20px}
+ol.keys a{color:var(--mut);font-size:14px;white-space:nowrap}
+.fqs{display:grid;gap:14px}
+.score{font-size:clamp(21px,2.3vw,27px);font-weight:500;margin:18px 0 0}
+.faq details{border-top:1px solid var(--line);max-width:86ch}
+.faq details p{margin:0 0 14px;font-size:16px}
+.faq summary{font-size:17px;font-weight:500;min-height:52px}
+dl.gl{display:grid;column-gap:44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin:0}
+dl.gl div{border-top:1px solid var(--line);padding:12px 0}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:2px 0 0;font-size:15px;color:var(--mut)}
+.sup ul{max-width:88ch;padding-left:20px;margin:0}
+.sup li{margin-bottom:8px;font-size:15px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut);padding-block:24px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mut);font-size:13px}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}.stack td:empty{display:none}.vt td:first-child{width:auto}.dm.lg{font-size:22px}.dm{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap hd">
+  <h1>El modelo de tres ecuaciones</h1>
+  <p>Curso interactivo basado en Carlin y Soskice (2024), capítulo 3</p>
+ </div>
+</header>
+<nav class="mb band" aria-label="Módulos del curso"><div class="wrap" id="mbar"></div></nav>
+
+<main class="band">
+<div class="wrap">
+
+<!-- ================= 1 · ORIENTACIÓN ================= -->
+<section class="view" data-m="inicio" aria-labelledby="h-inicio">
+ <header class="mh">
+  <p class="kk">Módulo 1 de 8 · Orientación</p>
+  <h2 id="h-inicio" tabindex="-1">Cómo responde un banco central a un choque</h2>
+  <p class="lead">Vas a estudiar el modelo con el que se explica la política de un banco central con meta de inflación. Tres ecuaciones bastan para entender por qué sube o baja la tasa de interés y por qué, a veces, provoca una recesión a propósito.</p>
+ </header>
+
+ <div class="blk">
+  <div class="bh"><h3>La idea principal</h3><span class="sl">Explicación</span></div>
+  <p class="big1">El banco central no controla la inflación directamente. Elige cuánta producción quiere para el próximo periodo y la consigue moviendo la tasa de interés; la inflación responde a través de la curva de Phillips.</p>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Cómo se conectan las tres ecuaciones</h3><span class="sl">Esquema de relaciones (explicación). La figura 3.8 del libro resume este circuito para un choque de inflación. Pulsa un recuadro para ir a su módulo.</span></div>
+  <div class="cyc">
+   <a class="nd" href="#is"><span class="nv">r</span><b>Tasa de interés real</b><small>La fija el banco central</small></a>
+   <div class="ar"><b>IS</b>la tasa mueve el gasto un periodo después<i>aquí entran los choques de demanda</i></div>
+   <a class="nd" href="#is"><span class="nv">y</span><b>Producción</b><small>Su distancia a y<sub>e</sub> es la brecha</small></a>
+   <div class="ar a-pc"><b>PC</b>la brecha empuja la inflación<i>aquí entran los choques de inflación y de oferta</i></div>
+   <a class="nd" href="#pc"><span class="nv">π</span><b>Inflación</b><small>La de hoy será la esperada de mañana</small></a>
+   <div class="ar a-mr"><b>MR</b>el banco elige el próximo punto</div>
+   <a class="nd" href="#mr"><span class="nv">BC</span><b>Banco central</b><small>Minimiza su pérdida</small></a>
+  </div>
+  <div class="back">↺ Con la IS calcula la tasa que logra ese punto, y el ciclo empieza otra vez (<a href="#taylor">regla de Taylor</a>)</div>
+ </div>
+
+ <div class="blk">
+  <div class="obj" style="margin-top:0;border-top:0;padding-top:0">
+   <div><h3>Al terminar el curso podrás</h3><ul><li>Leer y derivar las tres ecuaciones y la regla de Taylor.</li><li>Predecir, periodo a periodo, la respuesta a choques de inflación, demanda y oferta.</li><li>Explicar el papel de las expectativas, los rezagos y el piso de la tasa nominal.</li></ul></div>
+   <div><h3>Lo que necesitas saber antes</h3><ul><li><b>Tasa real y nominal.</b> <span data-tex="r = i - \pi^E"></span>: la tasa real descuenta la inflación esperada (ecuación de Fisher, capítulo 1).</li><li><b>Brecha de producción.</b> <span data-tex="y - y_e"></span>, en % del producto de equilibrio.</li><li><b>Expectativas adaptativas.</b> Se espera la inflación del periodo anterior: <span data-tex="\pi^E_t = \pi_{t-1}"></span>.</li><li><b>Minimizar una función.</b> Primera derivada igual a cero y segunda derivada positiva.</li></ul></div>
+  </div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>La ruta</h3><span class="sl">Puedes seguirla en orden o saltar a cualquier módulo desde la barra superior</span></div>
+  <ol class="route" id="route"></ol>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Cómo leer las etiquetas</h3></div>
+  <div class="legend">
+   <p><b>Del libro</b>Ecuaciones, derivaciones, figuras y resultados de Carlin y Soskice (2024), con su sección.</p>
+   <p><b>Explicación</b>Intuiciones, advertencias, deducciones intermedias y preguntas añadidas para estudiar. No cambian el modelo.</p>
+   <p><b>Ejemplo ilustrativo</b>Números elegidos para practicar (α = β = a = 1, como en el ejemplo de la sección 6.3.3). No son datos de ninguna economía.</p>
+  </div>
+  <div class="cta"><a class="btn nx" href="#is">Empezar por la IS →</a><a class="btn" href="#laboratorio">Ir directo al laboratorio</a><a class="btn" id="b-cont" href="#inicio" hidden></a></div>
+ </div>
+</section>
+
+<!-- ================= 2 · IS ================= -->
+<section class="view" data-m="is" aria-labelledby="h-is" hidden>
+ <header class="mh">
+  <p class="kk">Módulo 2 de 8 · Demanda</p>
+  <h2 id="h-is" tabindex="-1">La IS: la tasa de interés mueve la demanda</h2>
+  <p class="lead">La primera ecuación dice cómo responde el gasto a la tasa de interés real. Es la palanca del banco central.</p>
+  <div class="obj">
+   <div><h3>Al terminar podrás</h3><ul><li>Explicar cada término de la IS.</li><li>Calcular la tasa estabilizadora r<sub>S</sub>.</li><li>Explicar por qué la política monetaria actúa con rezago.</li></ul></div>
+   <div><h3>Antes de empezar</h3><ul><li>Tasa real frente a tasa nominal (módulo 1).</li></ul></div>
+  </div>
+ </header>
+
+ <div class="blk">
+  <div class="bh"><h3>La idea</h3><span class="sl">Explicación</span></div>
+  <div class="box int prose"><span class="bt">Intuición</span><p>Cuando pedir prestado sale más caro en términos reales, las empresas posponen inversiones y los hogares, compras grandes. El gasto baja y con él la producción. Esas decisiones toman tiempo: la tasa que se fija hoy cambia el gasto del periodo siguiente.</p></div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Cómo funciona</h3><span class="sl">Explorador · mueve los deslizadores</span></div>
+  <div class="ex" data-ex="is">
+   <div><p class="cap">Diagrama IS: tasa real r en el eje vertical y producción y en el horizontal. El punto amarillo es la producción que resulta de la tasa elegida.</p><svg id="ex-is-g" role="img" aria-label="Explorador de la curva IS"></svg></div>
+   <div><div id="ex-is-c"></div><div class="ro" id="ex-is-ro" aria-live="polite"></div></div>
+  </div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Formalmente</h3><span class="sl">Del libro · secciones 3.2.1 y 3.5.1</span></div>
+  <div class="dm lg" data-tex="y_t = A - a\,r_{t-1}"></div>
+  <div class="scroll"><table class="vt"><thead><tr><th>Símbolo</th><th>Qué representa</th><th>En los ejemplos</th></tr></thead><tbody>
+   <tr><td data-tex="y_t"></td><td>Producción del periodo t, como índice: una unidad equivale a 1 % del producto de equilibrio.</td><td>y<sub>e</sub> = 100</td></tr>
+   <tr><td data-tex="A"></td><td>Demanda autónoma. Incluye el multiplicador y los factores que desplazan la demanda, como el gasto público. Es la producción que habría con tasa real cero.</td><td>103</td></tr>
+   <tr><td data-tex="a"></td><td>Sensibilidad de la demanda a la tasa: cuánto cae y si r sube un punto. Fija la pendiente de la IS, que es −1/a en el diagrama.</td><td>1</td></tr>
+   <tr><td data-tex="r_{t-1}"></td><td>Tasa de interés real del periodo anterior. El subíndice t − 1 es el rezago.</td><td>3 %</td></tr>
+  </tbody></table></div>
+  <div class="two">
+   <div><h4>Supuestos</h4><ul><li>Economía cerrada.</li><li>Lo que mueve el gasto es la tasa real, no la nominal.</li><li>La tasa actúa con un periodo de rezago.</li><li>Los choques de demanda cambian A y desplazan la IS.</li></ul></div>
+   <div><h4>Dos resultados que usaremos</h4>
+    <p>Cuando y = y<sub>e</sub>, la tasa es la <b>estabilizadora</b> (figura 3.15):</p>
+    <div class="dm" data-tex="y_e = A - a\,r_S \;\Rightarrow\; r_S = \frac{A - y_e}{a}"></div>
+    <p>Restando las dos versiones se obtiene la IS en desviaciones:</p>
+    <div class="dm" data-tex="y_t - y_e = -a\,(r_{t-1} - r_S)"></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Ejemplo resuelto</h3><span class="sl">Ejemplo ilustrativo</span></div>
+  <ol class="der">
+   <li><p>Con A = 103, a = 1 e y<sub>e</sub> = 100, la tasa estabilizadora es r<sub>S</sub> = (103 − 100)/1 = 3 %.</p></li>
+   <li><p>Si en el periodo 0 el banco fija r<sub>0</sub> = 4 %, en el periodo 1 la producción será y<sub>1</sub> = 103 − 1·4 = 99: una brecha de −1 %.</p></li>
+   <li><p>Si un choque permanente de demanda sube A a 105, la nueva tasa estabilizadora es r′<sub>S</sub> = 5 %. Mantener r = 3 % dejaría y = 102, por encima del equilibrio.</p></li>
+  </ol>
+ </div>
+
+ <div class="blk">
+  <div class="box err prose"><span class="bt">Errores frecuentes</span><ul><li><b>«La tasa nominal es la que mueve la demanda».</b> Lo que importa es r = i − π<sup>E</sup>. Si la inflación esperada sube y el banco no toca i, la política se vuelve más expansiva.</li><li><b>«Subir la tasa baja la producción enseguida».</b> En el modelo actúa un periodo después; por eso el banco tiene que pronosticar.</li></ul></div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Comprueba</h3><span class="sl">Pregunta con explicación</span></div>
+  <div class="mcq" data-mcq="is"></div>
+ </div>
+
+ <div class="blk">
+  <div class="box rec prose"><span class="bt">Para recordar</span><ul><li>La IS vincula la tasa real de hoy con la producción del periodo siguiente.</li><li>r<sub>S</sub> = (A − y<sub>e</sub>)/a deja la producción en equilibrio; cambia si la IS se desplaza de forma permanente.</li><li>Una tasa por encima de r<sub>S</sub> es restrictiva; por debajo, expansiva.</li></ul></div>
+ </div>
+ <div class="mnav" data-nav="is"></div>
+</section>
+
+<!-- ================= 3 · PC ================= -->
+<section class="view" data-m="pc" aria-labelledby="h-pc" hidden>
+ <header class="mh">
+  <p class="kk">Módulo 3 de 8 · Inflación</p>
+  <h2 id="h-pc" tabindex="-1">La curva de Phillips: brecha, inflación y expectativas</h2>
+  <p class="lead">La segunda ecuación conecta la producción con la inflación. Su pieza clave son las expectativas: explican por qué la inflación persiste.</p>
+  <div class="obj">
+   <div><h3>Al terminar podrás</h3><ul><li>Calcular la inflación con la PC.</li><li>Explicar la inercia de la inflación con expectativas adaptativas.</li><li>Distinguir un choque inflacionario de uno de oferta.</li><li>Calcular cuánta brecha exige bajar la inflación.</li></ul></div>
+   <div><h3>Antes de empezar</h3><ul><li>Brecha de producción y expectativas adaptativas (módulo 1).</li><li>La IS (módulo 2).</li></ul></div>
+  </div>
+ </header>
+
+ <div class="blk">
+  <div class="bh"><h3>La idea</h3><span class="sl">Explicación · el fundamento está en el capítulo 2, sección 2.2.3</span></div>
+  <div class="box int prose"><span class="bt">Intuición</span><p>Si la economía produce más que y<sub>e</sub>, el empleo supera su nivel de equilibrio. Los trabajadores consiguen subir su salario nominal más que la inflación esperada (curva WS) y las empresas trasladan ese costo a sus precios para conservar su margen (curva PS): la inflación supera la esperada. Por debajo de y<sub>e</sub> ocurre lo contrario. Si y = y<sub>e</sub>, la inflación es justo la esperada.</p></div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Cómo funciona</h3><span class="sl">Explorador</span></div>
+  <div class="ex" data-ex="pc">
+   <div><p class="cap">Diagrama PC: inflación π en el eje vertical y producción y en el horizontal. Cada nivel de inflación esperada tiene su propia PC.</p><svg id="ex-pc-g" role="img" aria-label="Explorador de la curva de Phillips"></svg></div>
+   <div><div id="ex-pc-c"></div><div class="ro" id="ex-pc-ro" aria-live="polite"></div></div>
+  </div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Formalmente</h3><span class="sl">Del libro · secciones 2.2.3 y 3.2.1; anclaje, sección 4.4</span></div>
+  <div class="dm lg" data-tex="\pi_t = \pi^E_t + \alpha\,(y_t - y_e)"></div>
+  <div class="scroll"><table class="vt"><thead><tr><th>Símbolo</th><th>Qué representa</th><th>En los ejemplos</th></tr></thead><tbody>
+   <tr><td data-tex="\pi_t"></td><td>Inflación del periodo t, en % anual.</td><td>meta π<sup>T</sup> = 2 %</td></tr>
+   <tr><td data-tex="\pi^E_t"></td><td>Inflación que se esperaba para t. Fija la altura de la PC: en y = y<sub>e</sub>, π = π<sup>E</sup>.</td><td>π<sub>t−1</sub></td></tr>
+   <tr><td data-tex="\alpha"></td><td>Pendiente de la PC: cuánto sube la inflación por cada punto de brecha.</td><td>1</td></tr>
+   <tr><td data-tex="y_t - y_e"></td><td>Brecha de producción, en %.</td><td>—</td></tr>
+  </tbody></table></div>
+  <div class="two">
+   <div><h4>Supuestos y variantes</h4><ul>
+    <li><b>Expectativas adaptativas</b> (capítulo 3): <span data-tex="\pi^E_t = \pi_{t-1}"></span>.</li>
+    <li><b>Expectativas ancladas</b> (sección 4.4): <span data-tex="\pi^E_t = \chi\,\pi^T + (1-\chi)\,\pi_{t-1}"></span>, con 0 ≤ χ ≤ 1.</li>
+    <li><b>Choque inflacionario</b>: suma un término <span data-tex="\varepsilon_t"></span> a la ecuación y desplaza la PC sin cambiar y<sub>e</sub>.</li>
+    <li><b>Choque de oferta</b>: cambia y<sub>e</sub> (vía WS o PS) y redibuja todas las PC alrededor del nuevo equilibrio.</li></ul></div>
+   <div><h4>Una consecuencia: el costo de desinflar</h4><p class="sl" style="margin:-4px 0 8px">Explicación · se deduce de la ecuación del libro, con χ = 0 y sin choques nuevos</p>
+    <p>Con expectativas adaptativas, la PC dice cuánto cambia la inflación cada periodo:</p>
+    <div class="dm" data-tex="\pi_t - \pi_{t-1} = \alpha\,(y_t - y_e)"></div>
+    <p>Al sumar del periodo 1 al n, los cambios se cancelan en cadena:</p>
+    <div class="dm" data-tex="\sum_{t=1}^{n} (y_t - y_e) = \frac{\pi_n - \pi_0}{\alpha}"></div>
+    <p>Bajar la inflación Δπ puntos exige una brecha acumulada de Δπ/α, sea cual sea el ritmo.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Ejemplo resuelto</h3><span class="sl">Ejemplo ilustrativo</span></div>
+  <ol class="der">
+   <li><p>Tras un choque, π<sub>0</sub> = 4 %. Con expectativas adaptativas, π<sup>E</sup><sub>1</sub> = 4 %; α = 1.</p></li>
+   <li><p>Si y<sub>1</sub> = 99, entonces π<sub>1</sub> = 4 + 1·(−1) = 3 %. Si y<sub>2</sub> = 99.5, π<sub>2</sub> = 3 − 0.5 = 2.5 %.</p></li>
+   <li><p>Para pasar de 4 % a la meta de 2 %, la suma de brechas debe ser (2 − 4)/1 = −2. Es la «brecha acumulada» que verás en el laboratorio.</p></li>
+  </ol>
+ </div>
+
+ <div class="blk">
+  <div class="box err prose"><span class="bt">Errores frecuentes</span><ul><li><b>«La PC es una relación fija que el banco puede explotar».</b> Cada nivel de expectativas tiene su PC. Mantener y &gt; y<sub>e</sub> acelera la inflación periodo tras periodo.</li><li><b>«Un choque inflacionario y uno de oferta son lo mismo».</b> El inflacionario desplaza la PC; el de oferta cambia y<sub>e</sub> y, con él, el equilibrio al que se vuelve.</li><li><b>«La inflación alta baja sola».</b> Con expectativas adaptativas y sin brecha negativa, se queda donde está.</li></ul></div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Comprueba</h3><span class="sl">Pregunta con explicación</span></div>
+  <div class="mcq" data-mcq="pc"></div>
+ </div>
+
+ <div class="blk">
+  <div class="box rec prose"><span class="bt">Para recordar</span><ul><li>π = π<sup>E</sup> + α(y − y<sub>e</sub>): la brecha explica por qué la inflación se aparta de la esperada.</li><li>Con expectativas adaptativas la inflación es inercial.</li><li>Desinflar Δπ puntos cuesta Δπ/α puntos de brecha acumulada.</li></ul></div>
+ </div>
+ <div class="mnav" data-nav="pc"></div>
+</section>
+
+<!-- ================= 4 · MR ================= -->
+<section class="view" data-m="mr" aria-labelledby="h-mr" hidden>
+ <header class="mh">
+  <p class="kk">Módulo 4 de 8 · Banco central</p>
+  <h2 id="h-mr" tabindex="-1">La regla monetaria: cómo decide el banco central</h2>
+  <p class="lead">El banco no puede escoger cualquier combinación de producción e inflación: la curva de Phillips lo limita. Dentro de ese límite, escoge la que menos le cuesta.</p>
+  <div class="obj">
+   <div><h3>Al terminar podrás</h3><ul><li>Interpretar la función de pérdida y sus elipses.</li><li>Derivar la MR paso a paso.</li><li>Explicar por qué el banco reparte el ajuste en varios periodos.</li><li>Predecir cómo cambia la MR con α y β.</li></ul></div>
+   <div><h3>Antes de empezar</h3><ul><li>La curva de Phillips (módulo 3).</li><li>Minimizar una función (módulo 1).</li></ul></div>
+  </div>
+ </header>
+
+ <div class="blk">
+  <div class="bh"><h3>La idea</h3><span class="sl">Explicación</span></div>
+  <div class="box int prose"><span class="bt">Intuición</span><p>Al banco le disgustan dos cosas: la producción lejos de y<sub>e</sub> y la inflación lejos de la meta. Y le disgustan cada vez más cuanto más se alejan, porque la pérdida es cuadrática. Por eso prefiere dos desviaciones moderadas a una grande: si espera inflación alta, acepta una recesión moderada y deja que la inflación baje poco a poco.</p></div>
+  <div class="box def prose"><span class="bt">Definición · función de pérdida del banco central (sección 3.2.1, figura 3.5)</span><div class="dm" data-tex="L = (y_1 - y_e)^2 + \beta\,(\pi_1 - \pi^T)^2"></div><p>β mide la aversión a la inflación: con β &gt; 1 pesa más la inflación; con β &lt; 1, la producción. El mínimo, L = 0, es el <b>punto de dicha</b> (y<sub>e</sub>, π<sup>T</sup>). Las curvas de igual pérdida son elipses centradas en él; con β = 1 son los círculos de pérdida del libro.</p></div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Cómo funciona</h3><span class="sl">Explorador · busca tú el mínimo</span></div>
+  <div class="ex" data-ex="mr">
+   <div><p class="cap">Mueve «Tu punto» a lo largo de la PC. La elipse gris marca su pérdida; la roja, la menor posible.</p><svg id="ex-mr-g" role="img" aria-label="Explorador de la regla monetaria"></svg></div>
+   <div><div id="ex-mr-c"></div><button class="btn" id="ex-mr-opt" type="button">Ir al óptimo</button><div class="ro" id="ex-mr-ro" aria-live="polite"></div></div>
+  </div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Formalmente: derivación de la MR</h3><span class="sl">Del libro · apéndice 3.5.1, ecuación 3.3</span></div>
+  <p class="prose" style="font-size:17px">El banco decide en el periodo 0 y su decisión afecta al periodo 1. Por eso la pérdida se escribe con y<sub>1</sub> y π<sub>1</sub>.</p>
+  <ol class="der">
+   <li><p><b>Plantea el problema.</b> Minimizar la pérdida eligiendo y<sub>1</sub>:</p><div class="dm" data-tex="\min_{y_1}\; L = (y_1 - y_e)^2 + \beta\,(\pi_1 - \pi^T)^2"></div><p>sujeto a la curva de Phillips:</p><div class="dm" data-tex="\pi_1 = \pi_0 + \alpha\,(y_1 - y_e)"></div></li>
+   <li><p><b>Sustituye la PC</b> para dejar una sola variable de decisión:</p><div class="dm" data-tex="L = (y_1 - y_e)^2 + \beta\,\big(\pi_0 + \alpha(y_1 - y_e) - \pi^T\big)^2"></div></li>
+   <li><p><b>Deriva respecto a y<sub>1</sub> e iguala a cero.</b> Dividida entre 2, es la ecuación 3.3 del libro:</p><div class="dm" data-tex="(y_1 - y_e) + \alpha\beta\,\big(\pi_0 + \alpha(y_1 - y_e) - \pi^T\big) = 0"></div></li>
+   <li><p><b>Reconoce π<sub>1</sub>.</b> El paréntesis es π<sub>1</sub> − π<sup>T</sup>. Queda la regla monetaria:</p><div class="dm lg" data-tex="y_1 - y_e = -\alpha\beta\,(\pi_1 - \pi^T)"></div></li>
+   <li><p><b>Despeja lo que el banco elige.</b> <span class="sl">Explicación</span> Agrupando los términos en y<sub>1</sub> − y<sub>e</sub> en la ecuación del paso 3:</p><div class="dm" data-tex="y_1 - y_e = -k\,(\pi_0 - \pi^T), \qquad k = \frac{\alpha\beta}{1 + \alpha^2\beta}"></div></li>
+   <li><p><b>Comprueba que es un mínimo.</b> <span class="sl">Explicación</span> La segunda derivada es positiva:</p><div class="dm" data-tex="\frac{\partial^2 L}{\partial y_1^2} = 2\,(1 + \alpha^2\beta) > 0"></div></li>
+  </ol>
+  <div class="two">
+   <div><h4>Cómo se lee la MR</h4><p>En el diagrama (y, π) la MR es una recta con pendiente negativa que pasa por el punto de dicha:</p><div class="dm" data-tex="\pi - \pi^T = -\frac{1}{\alpha\beta}\,(y - y_e)"></div><p>Para bajar la inflación hacia la meta, el banco tiene que llevar la producción por debajo de y<sub>e</sub>. Cada punto de la MR es una tangencia entre una PC y una curva de pérdida (figura 3.7).</p></div>
+   <div><h4>Qué la mueve</h4><ul><li><b>Más α</b>: la MR se aplana. Cada punto de recesión desinfla más: «más efecto por cada peso» de demanda que se recorta.</li><li><b>Más β</b>: también se aplana. Un banco más averso a la inflación quiere bajarla más.</li><li><b>Otra meta π<sup>T</sup> u otro y<sub>e</sub></b>: la MR se traslada (MR′ tras un choque de oferta).</li></ul></div>
+  </div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Ejemplo resuelto</h3><span class="sl">Ejemplo ilustrativo</span></div>
+  <ol class="der">
+   <li><p>π<sub>0</sub> = 4 %, π<sup>T</sup> = 2 %, α = β = 1. Entonces k = 1/(1 + 1) = 0.5.</p></li>
+   <li><p>y<sub>1</sub> = 100 − 0.5·(4 − 2) = 99 y π<sub>1</sub> = 4 + 1·(−1) = 3 %. Pérdida: (−1)² + 1·1² = 2.</p></li>
+   <li><p>Compara: ir a la meta de un golpe (y<sub>1</sub> = 98, π<sub>1</sub> = 2 %) da L = (−2)² = 4; no hacer nada (y<sub>1</sub> = 100, π<sub>1</sub> = 4 %) da L = 2² = 4. Repartir el ajuste cuesta la mitad.</p></li>
+  </ol>
+ </div>
+
+ <div class="blk">
+  <div class="box err prose"><span class="bt">Errores frecuentes</span><ul><li><b>«La MR es una restricción de la economía».</b> La restricción es la PC. La MR resume la elección óptima del banco frente a cada PC.</li><li><b>«Un banco con β alto no se preocupa por la producción».</b> Solo pesa más la inflación: mientras β sea finito, sigue repartiendo el ajuste.</li><li><b>«La economía siempre llega a la MR».</b> Llega solo si el banco puede fijar la tasa necesaria; el piso de la tasa nominal puede impedirlo (módulo 7).</li></ul></div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Comprueba</h3><span class="sl">Pregunta con explicación</span></div>
+  <div class="mcq" data-mcq="mr"></div>
+ </div>
+
+ <div class="blk">
+  <div class="box rec prose"><span class="bt">Para recordar</span><ul><li>La MR, y − y<sub>e</sub> = −αβ(π − π<sup>T</sup>), sale de minimizar la pérdida sujeta a la PC.</li><li>El banco elige y<sub>1</sub> = y<sub>e</sub> − k(π<sub>0</sub> − π<sup>T</sup>), con k = αβ/(1 + α²β).</li><li>Con pérdida cuadrática conviene repartir el ajuste en varios periodos.</li></ul></div>
+ </div>
+ <div class="mnav" data-nav="mr"></div>
+</section>
+
+<!-- ================= 5 · TAYLOR ================= -->
+<section class="view" data-m="taylor" aria-labelledby="h-taylor" hidden>
+ <header class="mh">
+  <p class="kk">Módulo 5 de 8 · Implementación</p>
+  <h2 id="h-taylor" tabindex="-1">De la MR a la tasa: la regla de Taylor</h2>
+  <p class="lead">El banco ya sabe qué producción quiere. Falta traducirla en una tasa de interés. Esa traducción es una regla de Taylor.</p>
+  <div class="obj">
+   <div><h3>Al terminar podrás</h3><ul><li>Calcular con la IS la tasa real que logra el objetivo.</li><li>Derivar la regla de Taylor de mejor respuesta.</li><li>Explicar el principio de Taylor con la ecuación de Fisher.</li></ul></div>
+   <div><h3>Antes de empezar</h3><ul><li>La IS en desviaciones (módulo 2).</li><li>La MR y el coeficiente k (módulo 4).</li></ul></div>
+  </div>
+ </header>
+
+ <div class="blk">
+  <div class="bh"><h3>La idea</h3><span class="sl">Explicación</span></div>
+  <div class="box int prose"><span class="bt">Intuición</span><p>Para llevar la producción a y<sub>1</sub>, el banco lee en la IS qué tasa real lo consigue. Pero lo que fija es la tasa nominal, así que debe sumarle la inflación esperada. Si la inflación sube un punto y la tasa nominal sube solo un punto, la tasa real no cambia y nada se enfría.</p></div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Cómo funciona</h3><span class="sl">Explorador</span></div>
+  <div class="ex" data-ex="taylor">
+   <div><p class="cap">Eje horizontal: inflación sobre la meta, π − π<sup>T</sup>. Eje vertical: cuánto sube la tasa, en puntos. La línea gris tiene pendiente 1: si la tasa nominal sube igual que la inflación, la real no cambia.</p><svg id="ex-taylor-g" role="img" aria-label="Explorador de la regla de Taylor"></svg></div>
+   <div><div id="ex-taylor-c"></div><div class="ro" id="ex-taylor-ro" aria-live="polite"></div></div>
+  </div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Formalmente: la regla de Taylor de mejor respuesta</h3><span class="sl">Del libro · sección 6.3.3, ecuaciones 6.2 a 6.4</span></div>
+  <p class="prose" style="font-size:17px">Se juntan las tres ecuaciones, con expectativas adaptativas y la IS en desviaciones:</p>
+  <div class="eq3">
+   <div><span class="dm" data-tex="\pi_1 = \pi_0 + \alpha\,(y_1 - y_e)"></span><small>PC</small></div>
+   <div><span class="dm" data-tex="y_1 - y_e = -a\,(r_0 - r_S)"></span><small>IS</small></div>
+   <div><span class="dm" data-tex="y_1 - y_e = -\alpha\beta\,(\pi_1 - \pi^T)"></span><small>MR</small></div>
+  </div>
+  <ol class="der">
+   <li><p><b>Sustituye la PC en la MR</b>, escrita como π<sub>1</sub> − π<sup>T</sup> = −(y<sub>1</sub> − y<sub>e</sub>)/(αβ):</p><div class="dm" data-tex="\pi_0 + \alpha\,(y_1 - y_e) - \pi^T = -\frac{1}{\alpha\beta}\,(y_1 - y_e)"></div><p>y agrupa:</p><div class="dm" data-tex="\pi_0 - \pi^T = -\Big(\alpha + \frac{1}{\alpha\beta}\Big)(y_1 - y_e)"></div></li>
+   <li><p><b>Sustituye la IS</b> y reordena:</p><div class="dm lg" data-tex="r_0 - r_S = \frac{1}{a\,\big(\alpha + \frac{1}{\alpha\beta}\big)}\,(\pi_0 - \pi^T)"></div><p>Con a = α = β = 1 el coeficiente es 0.5 (ecuación 6.3). <span class="sl">Explicación:</span> es el k del módulo 4 dividido entre a, porque <span data-tex="\frac{1}{\alpha + 1/(\alpha\beta)} = \frac{\alpha\beta}{1 + \alpha^2\beta} = k"></span>.</p></li>
+   <li><p><b>Pasa a la tasa nominal con Fisher</b> (ecuación 6.4), usando π<sup>E</sup><sub>1</sub> = π<sub>0</sub> e i<sub>S</sub> = r<sub>S</sub> + π<sup>T</sup>:</p><div class="dm" data-tex="r_0 = i_0 - \pi^E_1 \;\Rightarrow\; i_0 - i_S = \Big(1 + \frac{k}{a}\Big)(\pi_0 - \pi^T)"></div><p>Con a = α = β = 1, la tasa nominal debe subir 1 + 0.5 = 1.5 puntos por cada punto de inflación. Que el coeficiente nominal supere 1 es el <b>principio de Taylor</b>.</p></li>
+  </ol>
+  <div class="box def prose"><span class="bt">Para comparar · regla original de Taylor (1993), ecuación 6.2</span><div class="dm" data-tex="r_0 - r_S = 0.5\,(\pi_0 - \pi^T) + 0.5\,(y_0 - y_e)"></div><p>Taylor la infirió del comportamiento histórico de la Reserva Federal. La del modelo se deriva de la optimización del banco central; por eso el libro la llama regla de Taylor «de mejor respuesta».</p></div>
+  <div class="two"><div><h4>Con los parámetros del laboratorio</h4><div id="tay"></div></div><div><h4>Supuestos</h4><ul><li>Choque inflacionario sin persistencia: el banco espera π<sup>E</sup><sub>1</sub> = π<sub>0</sub>.</li><li>Sin piso efectivo para la tasa nominal.</li><li>Con expectativas ancladas (χ &gt; 0) el coeficiente real es φ = (1 − χ)k/a y el nominal φ + 1 − χ, que puede ser menor que 1 porque la inflación esperada sigue menos a la actual.</li></ul></div></div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Ejemplo resuelto</h3><span class="sl">Ejemplo ilustrativo</span></div>
+  <ol class="der">
+   <li><p>π<sub>0</sub> = 4 %, π<sup>T</sup> = 2 %, a = α = β = 1, r<sub>S</sub> = 3 % e i<sub>S</sub> = 5 %.</p></li>
+   <li><p>Tasa real: r<sub>0</sub> = 3 + 0.5·2 = 4 %. Con la IS, y<sub>1</sub> = 100 − 1·(4 − 3) = 99: el objetivo del módulo 4.</p></li>
+   <li><p>Tasa nominal: i<sub>0</sub> = r<sub>0</sub> + π<sup>E</sup><sub>1</sub> = 4 + 4 = 8 %, es decir, i<sub>S</sub> + 1.5·2.</p></li>
+  </ol>
+ </div>
+
+ <div class="blk">
+  <div class="box err prose"><span class="bt">Errores frecuentes</span><ul><li><b>«Basta con subir la tasa nominal lo mismo que la inflación».</b> Así la tasa real no cambia y la demanda no se enfría.</li><li><b>«La regla se mide siempre respecto a la misma r<sub>S</sub>».</b> Un choque permanente de demanda u oferta cambia r<sub>S</sub>; la regla responde a la vigente.</li></ul></div>
+ </div>
+
+ <div class="blk">
+  <div class="bh"><h3>Comprueba</h3><span class="sl">Pregunta con explicación</span></div>
+  <div class="mcq" data-mcq="taylor"></div>
+ </div>
+
+ <div class="blk">
+  <div class="box rec prose"><span class="bt">Para recordar</span><ul><li>r<sub>0</sub> − r<sub>S</sub> = (π<sub>0</sub> − π<sup>T</sup>)/[a(α + 1/(αβ))]: todos los parámetros importan.</li><li>La tasa nominal se mueve más que la inflación: 1.5 veces con a = α = β = 1.</li><li>La regla del modelo sale de optimizar; la de Taylor (1993), de los datos.</li></ul></div>
+ </div>
+ <div class="mnav" data-nav="taylor"></div>
+</section>
+
+<!-- ================= 6 · LABORATORIO ================= -->
+<section class="view" data-m="laboratorio" aria-labelledby="h-laboratorio" hidden>
+ <header class="mh">
+  <p class="kk">Módulo 6 de 8 · Aplicación</p>
+  <h2 id="h-laboratorio" tabindex="-1">Laboratorio: un choque, periodo a periodo</h2>
+  <p class="lead">Aquí trabajan juntas las tres ecuaciones. Elige un choque y avanza con <b>Siguiente</b>: el diagrama se mueve, cada paso se explica con sus cálculos y, antes de las decisiones clave, te pedimos que predigas qué pasará. Las palabras subrayadas con puntos abren su definición.</p>
+ </header>
+
+ <div class="blk" style="margin-top:28px">
+  <div class="bh"><h3>La rutina de cada periodo</h3><span class="sl">Basada en la figura 3.8 del libro, que se lee «empezando arriba y siguiendo el círculo»</span></div>
+  <ol class="flow">
+   <li><b>Choque</b><span class="eqn">IS, PC o y<sub>e</sub></span>Mueve la IS (demanda), la PC (inflación) o y<sub>e</sub> (oferta).</li>
+   <li><b>Pronostica</b><span class="eqn">PC</span>Calcula la PC del próximo periodo con las expectativas de hoy.</li>
+   <li><b>Elige</b><span class="eqn">MR</span>Toma el punto de la MR sobre esa PC: la tangencia con su elipse de pérdida.</li>
+   <li><b>Fija la tasa</b><span class="eqn">IS y Fisher</span>La que, según la IS, produce ese punto. Actúa un periodo después.</li>
+   <li><b>Resultado</b><span class="eqn">IS y PC</span>La economía llega al punto elegido y la rutina se repite.</li>
+  </ol>
+ </div>
+
+ <div class="lab" id="lab">
+  <div class="fig" id="fig">
+   <p class="cap">Arriba, la demanda (<button type="button" class="g k-is" data-g="is">IS</button>) y la tasa real; abajo, la inflación (<button type="button" class="g k-pc" data-g="pc">PC</button>) y la regla del banco central (<button type="button" class="g k-mr" data-g="mr">MR</button>). Comparten el eje de producción y. El punto amarillo es la economía hoy.</p>
+   <h4>Mercado de bienes · IS</h4>
+   <svg id="gIS" role="img" aria-label="Diagrama IS"></svg>
+   <h4>Inflación · PC y MR</h4>
+   <svg id="gPC" role="img" aria-label="Diagrama PC-MR"></svg>
+  </div>
+
+  <div class="story" id="story">
+   <p class="cl" id="case-l"></p>
+   <ol class="rt" id="rt" aria-label="Etapa de la rutina"><li data-s="ch">Choque</li><li data-s="pr">Pronostica</li><li data-s="el">Elige</li><li data-s="fi">Fija la tasa</li><li data-s="re">Resultado</li></ol>
+   <div class="kick"><span id="kick"></span><span id="cnt"></span></div>
+   <div aria-live="polite">
+    <h3 class="sh" id="st-h"></h3>
+    <div id="st-b"></div>
+    <div class="quiz" id="quiz" hidden></div>
+   </div>
+   <details class="mth" id="st-md" open><summary>Cálculo de este paso</summary><div class="eqs-l" id="st-m"></div></details>
+   <div class="go">
+    <button class="btn" id="b-ini" aria-label="Volver al inicio"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button class="btn" id="b-prev" aria-label="Paso anterior"><svg viewBox="0 0 24 24"><path d="M16 5v14L5.5 12z"/></svg></button>
+    <button class="btn pri" id="b-next"><span id="t-next">Siguiente</span><svg viewBox="0 0 24 24"><path d="M8 5v14l10.5-7z"/></svg></button>
+    <button class="btn" id="b-play" aria-label="Reproducir todo"><svg viewBox="0 0 24 24" id="i-play"><path d="M7 5v14l11-7z"/></svg><span id="t-play">Reproducir</span></button>
+   </div>
+   <div class="tl"><input type="range" id="paso" min="0" max="1" step="1" value="0" aria-label="Paso de la simulación"><span id="paso-l"></span></div>
+   <label class="sw"><input type="checkbox" id="quiz-on"> Preguntarme antes de avanzar <span id="score"></span></label>
+  </div>
+
+  <div class="pick" id="c-shock">
+   <h3>Elige el choque</h3>
+   <div class="fld"><label for="caso">Caso del libro</label><select id="caso"></select></div>
+   <fieldset class="fld"><legend>Tipo de choque</legend>
+    <div class="seg big">
+     <input type="radio" name="tipo" id="tipo-0" value="inflacion"><label for="tipo-0"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M3 18L17 10" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".4"/><path d="M3 12L17 4" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M25 17V5M22 8l3-3 3 3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span>Inflación<small>mueve la PC</small></span></label>
+     <input type="radio" name="tipo" id="tipo-1" value="demanda"><label for="tipo-1"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M2 3L11 19" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".4"/><path d="M9 3L18 19" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M19 11h9M25 8l3 3-3 3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span>Demanda<small>mueve la IS</small></span></label>
+     <input type="radio" name="tipo" id="tipo-2" value="oferta"><label for="tipo-2"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M5 3V19" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".4"/><path d="M13 3V19" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M18 11h10M25 8l3 3-3 3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span>Oferta<small>mueve y<sub>e</sub></small></span></label>
+    </div>
+   </fieldset>
+   <div id="c-tam"></div>
+   <fieldset class="fld"><legend>Duración</legend>
+    <div class="seg"><input type="radio" name="dur" id="dur-0" value="0"><label for="dur-0">Un periodo</label><input type="radio" name="dur" id="dur-1" value="0.5"><label for="dur-1">Se disipa</label><input type="radio" name="dur" id="dur-2" value="1"><label for="dur-2">Permanente</label></div>
+    <p class="hint" id="dur-h"></p>
+   </fieldset>
+  </div>
+
+  <div class="traj" id="traj">
+   <h3>En el tiempo</h3>
+   <p class="hint">La línea tenue anticipa el resto del ajuste. Si fijas una referencia, aparece punteada en gris.</p>
+   <h4>Inflación π, %</h4>
+   <svg id="gPi" role="img" aria-label="Inflación en el tiempo"></svg>
+   <h4>Producción y (y<sub>e</sub> = 100)</h4>
+   <svg id="gY" role="img" aria-label="Producción en el tiempo"></svg>
+   <h4>Tasa real r y nominal i, %</h4>
+   <svg id="gR" role="img" aria-label="Tasas de interés en el tiempo"></svg>
+  </div>
+
+  <div class="par">
+   <h3>Cambia el entorno</h3>
+   <p class="hint" style="margin:-6px 0 12px">Los cambios se aplican al instante y conservan el paso en que vas.</p>
+   <div id="c-env"></div>
+   <details id="adv"><summary>Más parámetros</summary><div id="c-adv"></div></details>
+   <button class="btn" id="b-reset">Restablecer el caso</button>
+  </div>
+ </div>
+
+ <div class="blk" id="resultado">
+  <div class="bh"><h3>Qué deja este choque</h3><span class="sl">Calculado con la simulación</span></div>
+  <p class="an-h" id="an-h"></p>
+  <div class="kp" id="kpis"></div>
+  <p class="an-n" id="an-n"></p>
+  <div class="refbar">
+   <button class="btn" id="b-ref">Fijar como referencia</button>
+   <button class="btn" id="b-noref">Quitar referencia</button>
+   <span id="ref-l"></span>
+  </div>
+ </div>
+
+ <div class="blk" id="compara">
+  <div class="cmpb">
+   <div class="bh"><h3>¿Qué cambia si…?</h3><span class="sl">Cada fila repite tu escenario cambiando una sola cosa. Así se aísla el efecto de cada parámetro.</span></div>
+   <div class="seg" id="cmp-s" role="radiogroup" aria-label="Qué comparar"></div>
+   <p class="hint">Tasa inicial: r<sub>0</sub> − r<sub>S</sub>. Inflación máx.: mayor |π − π<sup>T</sup>|. Brecha acumulada: Σ|y − y<sub>e</sub>|. Pérdida: Σ[(y − y<sub>e</sub>)² + β(π − π<sup>T</sup>)²].</p>
+   <div class="scroll"><table class="stack" id="cmp"></table></div>
+   <p class="note" id="cmp-n"></p>
+  </div>
+ </div>
+ <div class="mnav" data-nav="laboratorio"></div>
+</section>
+
+<!-- ================= 7 · CASOS ================= -->
+<section class="view" data-m="casos" aria-labelledby="h-casos" hidden>
+ <header class="mh">
+  <p class="kk">Módulo 7 de 8 · Casos</p>
+  <h2 id="h-casos" tabindex="-1">Casos del libro: aplicar el modelo</h2>
+  <p class="lead">Cada tipo de choque mueve una pieza distinta del modelo. Primero compáralos; después responde cada caso antes de abrirlo en el laboratorio.</p>
+  <div class="obj">
+   <div><h3>Al terminar podrás</h3><ul><li>Identificar qué curva mueve cada choque.</li><li>Anticipar la respuesta del banco central en cada caso.</li><li>Explicar la trampa de deflación y sus salidas.</li></ul></div>
+   <div><h3>Antes de empezar</h3><ul><li>Módulos 2 a 6.</li></ul></div>
+  </div>
+ </header>
+ <div class="blk">
+  <div class="bh"><h3>Los choques, lado a lado</h3><span class="sl">Mecanismos del libro (secciones 3.2.2 y 3.3). Los ejemplos son ilustrativos.</span></div>
+  <div class="scroll"><table class="stack shk"><thead><tr><th>Choque</th><th>Qué se mueve</th><th>Ejemplo</th><th>Respuesta del banco</th><th>Lección</th></tr></thead><tbody id="shk"></tbody></table></div>
+ </div>
+ <div class="blk">
+  <div class="bh"><h3>Casos para pensar</h3><span class="sl">Cada caso reproduce una figura del libro; las preguntas y respuestas son explicación</span></div>
+  <div class="cards" id="cards"></div>
+ </div>
+ <div class="mnav" data-nav="casos"></div>
+</section>
+
+<!-- ================= 8 · REPASO ================= -->
+<section class="view" data-m="repaso" aria-labelledby="h-repaso" hidden>
+ <header class="mh">
+  <p class="kk">Módulo 8 de 8 · Repaso</p>
+  <h2 id="h-repaso" tabindex="-1">Qué recordar y cómo comprobarlo</h2>
+  <p class="lead">Las ideas clave del curso, una prueba que explica cada respuesta y el material de consulta.</p>
+ </header>
+ <div class="blk">
+  <div class="bh"><h3>Ideas clave</h3></div>
+  <ol class="keys">
+   <li>El banco central elige la producción del próximo periodo; la inflación la obtiene a través de la PC. <a href="#mr">Módulo 4</a></li>
+   <li>Con expectativas adaptativas la inflación es inercial: bajarla exige producción bajo y<sub>e</sub>, con una brecha acumulada de Δπ/α. <a href="#pc">Módulo 3</a></li>
+   <li>Con pérdida cuadrática el banco reparte el ajuste: la MR une las tangencias entre las PC y las curvas de pérdida. <a href="#mr">Módulo 4</a></li>
+   <li>Más α o más β aplanan la MR, cuya pendiente es −1/(αβ). <a href="#mr">Módulo 4</a></li>
+   <li>La tasa actúa con rezago; por eso el banco pronostica la PC y la IS del periodo siguiente. <a href="#is">Módulo 2</a></li>
+   <li>Regla de mejor respuesta: r<sub>0</sub> − r<sub>S</sub> = (π<sub>0</sub> − π<sup>T</sup>)/[a(α + 1/(αβ))]; la tasa nominal se mueve más que la inflación. <a href="#taylor">Módulo 5</a></li>
+   <li>Los choques permanentes de demanda y los de oferta cambian r<sub>S</sub>; los de oferta, además, y<sub>e</sub>. El banco debe reconocer el nuevo equilibrio. <a href="#casos">Módulo 7</a></li>
+   <li>Con un piso en la tasa nominal, la deflación esperada sube la tasa real mínima y puede formar una trampa de deflación. <a href="#casos">Módulo 7</a></li>
+  </ol>
+ </div>
+ <div class="blk">
+  <div class="bh"><h3>Prueba final</h3><span class="sl">Ocho preguntas; cada respuesta se explica</span></div>
+  <div class="fqs" id="fq"></div>
+  <p class="score" id="fq-s" aria-live="polite"></p>
+  <button class="lnk" type="button" id="fq-r">Borrar mis respuestas y empezar de nuevo</button>
+ </div>
+ <div class="blk faq">
+  <div class="bh"><h3>Preguntas frecuentes</h3></div>
+  <details><summary>¿Por qué el banco no devuelve la inflación a la meta en un solo periodo?</summary><p>Porque su pérdida es cuadrática. En el ejemplo del módulo 4, ir a la meta de un golpe cuesta L = 4 y repartir el ajuste, L = 2. Con β muy grande se acerca a hacerlo de un golpe, pero nunca del todo.</p></details>
+  <details><summary>¿Qué diferencia hay entre r<sub>S</sub> e i<sub>S</sub>?</summary><p>r<sub>S</sub> es la tasa real que deja la producción en y<sub>e</sub>. i<sub>S</sub> = r<sub>S</sub> + π<sup>T</sup> es la tasa nominal correspondiente cuando la inflación está en la meta. Con r<sub>S</sub> = 3 % y π<sup>T</sup> = 2 %, i<sub>S</sub> = 5 %.</p></details>
+  <details><summary>¿Por qué la producción es un índice con y<sub>e</sub> = 100?</summary><p>Para leer las brechas directamente en porcentaje: y = 99 es una brecha de −1 %. El libro interpreta y − y<sub>e</sub> como brecha porcentual (como si y fuera el logaritmo de la producción).</p></details>
+  <details><summary>¿Los números del laboratorio son datos reales?</summary><p>No. Son parámetros ilustrativos, con α = β = a = 1 como en el ejemplo numérico de la sección 6.3.3. Sirven para ver el mecanismo, no para describir una economía concreta.</p></details>
+  <details><summary>¿Por qué la tasa estabilizadora del laboratorio es 3 % y no 2 %?</summary><p>Con r<sub>S</sub> = 2 %, el choque de oferta positivo de +2 exigiría una tasa nominal negativa y el piso de 0 % lo impediría, así que el caso de la figura 3.14 no se vería completo. Puedes cambiarla en «Más parámetros».</p></details>
+  <details><summary>¿Por qué con expectativas ancladas el coeficiente nominal puede ser menor que 1?</summary><p>Porque la inflación esperada sigue menos a la actual: π<sup>E</sup> = χπ<sup>T</sup> + (1 − χ)π. Para mover la tasa real basta mover menos la nominal. El coeficiente nominal es φ + 1 − χ.</p></details>
+  <details><summary>¿Qué pasa si el banco se equivoca al diagnosticar el choque?</summary><p>En «Más parámetros» puedes hacer que crea temporal un choque permanente, o al revés. El error ocurre solo en el periodo 0: después observa la IS y corrige. Prueba la demanda permanente creyéndola temporal: la inflación del periodo 1 sube a 5 %.</p></details>
+ </div>
+ <div class="blk">
+  <div class="bh"><h3>Parámetros del laboratorio</h3><span class="sl">Valores iniciales y qué hace cada uno</span></div>
+  <div class="scroll"><table class="stack ptab"><thead><tr><th>Parámetro</th><th>Valor inicial</th><th>Qué hace</th></tr></thead><tbody id="ptab"></tbody></table></div>
+ </div>
+ <div class="blk">
+  <div class="bh"><h3>Glosario</h3></div>
+  <dl class="gl" id="gl"></dl>
+ </div>
+ <div class="blk sup">
+  <div class="bh"><h3>Supuestos de la simulación y fuente</h3></div>
+  <ul>
+   <li>Economía cerrada. La producción es un índice con y<sub>e</sub> = 100, así que una unidad equivale a 1 % del producto; la inflación y las tasas están en % anual.</li>
+   <li>Expectativas adaptativas (π<sup>E</sup><sub>t</sub> = π<sub>t−1</sub>), salvo que se anclen con χ &gt; 0: π<sup>E</sup><sub>t</sub> = χπ<sup>T</sup> + (1 − χ)π<sub>t−1</sub> (capítulo 4, sección 4.4).</li>
+   <li>El banco central conoce el modelo y fija la tasa real mediante la nominal: i = r + π<sup>E</sup> del periodo siguiente. Si diagnostica mal el choque, el error ocurre solo en el periodo 0; después observa la IS y corrige.</li>
+   <li>Un choque persistente conserva cada periodo una fracción ρ de su tamaño: ρ = 0 dura un periodo y ρ = 1 es permanente.</li>
+   <li>El banco previsor resuelve la pérdida intertemporal del apéndice 3.5.2 con horizonte infinito, y solo pronostica el choque del periodo siguiente. Equivale a una MR con una β efectiva mayor.</li>
+   <li>La política fiscal, si se activa, solo actúa cuando el piso de la tasa nominal impide llegar a la MR: el gobierno mueve la IS lo justo para alcanzar el punto elegido (regla de política PR).</li>
+   <li>La simulación cubre 15 periodos y se detiene si la inflación o la producción se alejan más de 12 puntos del equilibrio. Los ejes muestran unos 8 puntos de desviación.</li>
+   <li>Las preguntas y los textos del laboratorio se calculan con la misma simulación, así que siguen siendo correctos cuando cambias los parámetros.</li>
+   <li>Fuente: W. Carlin y D. Soskice (2024), <i>Macroeconomics: Institutions, Instability, and Inequality</i>, Oxford University Press: capítulo 1 (ecuación de Fisher), capítulo 2 (sección 2.2.3), capítulo 3 (secciones 3.2 y 3.3, figuras 3.5 a 3.16 y apéndice 3.5), capítulo 4 (sección 4.4) y capítulo 6 (secciones 6.3.3, 6.4.3 y 6.4.4).</li>
+  </ul>
+ </div>
+ <div class="mnav" data-nav="repaso"></div>
+</section>
+
+</div>
+</main>
+<footer class="band"><div class="wrap">Material de estudio. Las ecuaciones, derivaciones y figuras citadas son de Carlin y Soskice (2024); las explicaciones, preguntas y ejemplos numéricos son añadidos didácticos y no son datos de ninguna economía.</div></footer>
+<div id="pop" role="tooltip" hidden></div>
+
+<script>
+{
+const YE=100,N=14,KEY='lab3ec-v1';
+const DEF={tipo:'inflacion',tam:2,pers:0,diag:'correcto',alpha:1,a:1,rS:3,chi:0,beta:1,piT:2,fut:0,lag:'si',piso:'0',fiscal:'no'};
+const ESC=[
+ {id:'inflacion',n:'Choque inflacionario',f:'Fig. 3.9',o:{tipo:'inflacion',tam:2,pers:0},q:'¿Por qué el banco central provoca una recesión si el choque fue de inflación y no de demanda?',ob:'Mira cómo la PC del periodo siguiente hereda la inflación de hoy.',r:'Con expectativas adaptativas, la inflación de hoy se vuelve la esperada de mañana. Para bajarla, el banco necesita producción bajo yₑ durante un tiempo: la recesión es el costo de desinflar.'},
+ {id:'dtemp',n:'Demanda temporal',f:'Fig. 3.10',o:{tipo:'demanda',tam:2,pers:0},q:'Si el choque dura un solo periodo, ¿por qué la tasa sigue por encima de r<sub>S</sub> después?',ob:'La inflación que dejó el choque se queda en las expectativas.',r:'Aunque la IS vuelve a su lugar, la inflación del periodo 0 pasa a las expectativas y la PC queda alta. El banco mantiene una postura restrictiva hasta que la inflación regresa a la meta.'},
+ {id:'dperm',n:'Demanda permanente',f:'Fig. 3.11',o:{tipo:'demanda',tam:2,pers:1},q:'¿Por qué la tasa real no vuelve a su nivel inicial?',ob:'Compara r<sub>S</sub> con r′<sub>S</sub> en el diagrama IS.',r:'El choque movió la IS para siempre, así que la tasa que deja la producción en yₑ es otra: r′<sub>S</sub> = r<sub>S</sub> + choque/a. La economía termina con la misma inflación y producción, pero con una tasa más alta.'},
+ {id:'sinrez',n:'Sin rezago',f:'Sec. 3.3.2',o:{tipo:'demanda',tam:2,pers:1,lag:'no'},q:'¿Qué pasaría si la tasa actuara sobre la demanda en el mismo periodo?',ob:'El punto del diagrama PC–MR no se mueve.',r:'El banco movería la tasa a la nueva r<sub>S</sub> en el mismo periodo y la producción nunca se apartaría de yₑ. Son los rezagos los que obligan a pronosticar y los que dejan pasar inflación.'},
+ {id:'defl',n:'Trampa de deflación',f:'Fig. 3.13',o:{tipo:'demanda',tam:-3,pers:1,rS:1,alpha:0.5},q:'¿Por qué llevar la tasa nominal al piso no basta para salir de la recesión?',ob:'Sigue la línea «r mín = piso − πᴱ»: sube cuando cae la inflación esperada. Después activa el estímulo fiscal en «Más parámetros».',r:'La tasa real es i − πᴱ. Con i en el piso, si la inflación esperada cae, la tasa real sube y la demanda se debilita aún más. Hace falta algo que mueva la IS, como la política fiscal, o que ancle las expectativas.'},
+ {id:'oferta',n:'Oferta positiva',f:'Fig. 3.14',o:{tipo:'oferta',tam:2},q:'¿Por qué el banco central baja la tasa ante una buena noticia de oferta?',ob:'La MR se traslada a MR′ y la tasa estabilizadora baja.',r:'Con más producción de equilibrio, la economía queda bajo y′ₑ y la inflación cae. Para llevarla al nuevo equilibrio el banco estimula la demanda, y la nueva tasa estabilizadora es menor.'},
+ {id:'ancla',n:'Expectativas ancladas',f:'Sec. 4.4',o:{tipo:'inflacion',tam:2,pers:0,chi:0.5},q:'¿Qué gana un banco central creíble?',ob:'En «¿Qué cambia si…?», compara el costo en producción con distintos valores de χ.',r:'Si las expectativas miran a la meta, la inflación es menos inercial: la PC vuelve sola hacia la meta y el banco necesita menos recesión para desinflar.'},
+ {id:'previsor',n:'Banco previsor',f:'Ap. 3.5.2',o:{tipo:'inflacion',tam:2,pers:0,fut:0.8},q:'¿Conviene reaccionar más fuerte hoy para terminar antes?',ob:'Mira la subida inicial de la tasa y los periodos hasta estabilizar.',r:'Un banco que pondera el futuro acepta más pérdida hoy a cambio de menos pérdida después: sube más la tasa al inicio y la inflación vuelve antes a la meta.'}
+];
+const CTRL=[
+ {b:'c-tam',id:'tam',t:'r',l:'Tamaño del choque',min:-5,max:5,st:0.25},
+ {b:'c-env',id:'beta',t:'r',l:'Aversión a la inflación, β',min:0.1,max:5,st:0.05},
+ {b:'c-env',id:'alpha',t:'r',l:'Pendiente de la curva de Phillips, α',min:0.25,max:2,st:0.05},
+ {b:'c-adv',id:'pers',t:'r',l:'Persistencia exacta del choque, ρ',min:0,max:1,st:0.05},
+ {b:'c-adv',id:'diag',t:'seg',l:'En el periodo 0, el banco central cree que el choque es…',o:[['correcto','Lo que realmente es'],['temporal','Temporal'],['permanente','Permanente']]},
+ {b:'c-adv',id:'a',t:'r',l:'Sensibilidad de la demanda a la tasa, a',min:0.25,max:2.5,st:0.05},
+ {b:'c-adv',id:'chi',t:'r',l:'Anclaje de expectativas, χ',min:0,max:1,st:0.05},
+ {b:'c-adv',id:'fut',t:'r',l:'Peso del futuro para el banco, 1/(1+δ)',min:0,max:0.95,st:0.05},
+ {b:'c-adv',id:'rS',t:'r',l:'Tasa real estabilizadora, r<sub>S</sub>',min:-1,max:5,st:0.25},
+ {b:'c-adv',id:'piT',t:'r',l:'Meta de inflación, πᵀ',min:0,max:5,st:0.25},
+ {b:'c-adv',id:'lag',t:'seg',l:'¿Cuándo actúa la tasa sobre la demanda?',o:[['si','Un periodo después'],['no','De inmediato']]},
+ {b:'c-adv',id:'piso',t:'seg',l:'Piso de la tasa nominal',o:[['0','0 %'],['-0.5','−0.5 %'],['none','Sin piso']]},
+ {b:'c-adv',id:'fiscal',t:'seg',l:'Si la tasa toca el piso, el gobierno…',o:[['no','No actúa'],['si','Da un estímulo fiscal']]}
+];
+const CMP=[
+ {id:'tipo',n:'Tipo de choque',v:[['Inflación, un periodo',{tipo:'inflacion',pers:0}],['Inflación que se disipa',{tipo:'inflacion',pers:0.5}],['Demanda, un periodo',{tipo:'demanda',pers:0}],['Demanda permanente',{tipo:'demanda',pers:1}],['Oferta permanente',{tipo:'oferta'}]],
+  x:'<b>Un choque de oferta lleva la economía a un equilibrio nuevo, no al inicial.</b> Uno de demanda permanente obliga a mover más la tasa porque cambia r<sub>S</sub>. Un choque inflacionario que persiste alarga la desinflación y su costo en producción.'},
+ {id:'beta',n:'Aversión β',s:'β',v:[0.25,0.5,1,2,4],x:'Con más β la MR es más plana: el banco sube más la tasa al inicio y abre una recesión más profunda pero más corta. <b>Con expectativas adaptativas (χ = 0) la brecha acumulada casi no cambia:</b> desinflar Δπ puntos exige en total Δπ/α puntos de brecha (módulo 3); β solo decide cómo se reparten en el tiempo. Si el ajuste es muy lento, parte de esa brecha queda fuera de los 15 periodos simulados.'},
+ {id:'alpha',n:'Pendiente α',s:'α',v:[0.25,0.5,1,1.5,2],x:'Una PC más empinada da más desinflación por cada punto de brecha, así que <b>la brecha acumulada necesaria (Δπ/α) cae.</b> La reacción inicial de la tasa crece con α mientras α²β &lt; 1 y disminuye a partir de ahí.'},
+ {id:'chi',n:'Anclaje χ',s:'χ',v:[0,0.25,0.5,0.75,1],x:'<b>Con expectativas mejor ancladas la inflación es menos inercial:</b> el banco mueve menos la tasa y el costo en producción cae.'},
+ {id:'a',n:'Sensibilidad a',s:'a',v:[0.5,1,1.5,2],x:'Si la demanda es más sensible a la tasa, basta un movimiento menor de r. <b>Mientras no se toque el piso, las trayectorias de y y π son idénticas.</b>'},
+ {id:'fut',n:'Peso del futuro',s:'1/(1+δ)',v:[0,0.5,0.8,0.95],x:'<b>Un banco previsor acepta más pérdida hoy para acortar el ajuste:</b> reacciona más al inicio y la inflación vuelve antes a la meta.'}
+];
+const GL={
+ is:['Curva IS','Combinaciones de tasa real y producción con las que el mercado de bienes está en equilibrio. Si la tasa sube, el gasto cae. Aquí la tasa actúa con un periodo de rezago: yₜ = A − a·rₜ₋₁.'],
+ pc:['Curva de Phillips (PC)','La inflación de hoy es la esperada más α veces la brecha de producción: πₜ = πᴱₜ + α(yₜ − yₑ). Hay una PC distinta para cada nivel de inflación esperada.'],
+ mr:['Regla monetaria (MR)','Los mejores puntos para el banco central sobre cada curva de Phillips: une las tangencias entre las PC y sus elipses de pérdida. Ecuación: y − yₑ = −αβ(π − πᵀ).'],
+ ye:['Producción de equilibrio, yₑ','El nivel de producción con el que la inflación no cambia; corresponde al empleo de equilibrio del mercado laboral (WS = PS). Aquí vale 100.'],
+ rs:['Tasa estabilizadora, r<sub>S</sub>','La tasa real que, según la IS, deja la producción en yₑ. Si la IS se desplaza de forma permanente, r<sub>S</sub> cambia.'],
+ pit:['Meta de inflación, πᵀ','La inflación que el banco central quiere alcanzar. Fija la altura de la MR.'],
+ pie:['Inflación esperada, πᴱ','Con expectativas adaptativas es la inflación del periodo anterior: por eso la inflación es inercial. Con anclaje, πᴱ = χπᵀ + (1 − χ)πₜ₋₁.'],
+ gap:['Brecha de producción','y − yₑ. Positiva: la economía produce de más y la inflación sube. Negativa: la inflación baja.'],
+ el:['Elipse de pérdida','Combinaciones de producción e inflación que le cuestan lo mismo al banco central: L = (y − yₑ)² + β(π − πᵀ)². Cuanto más pequeña, mejor; su centro es el punto de dicha.'],
+ dicha:['Punto de dicha','y = yₑ con π = πᵀ: la pérdida del banco central es cero.'],
+ rez:['Rezago','La tasa que fija el banco central hoy cambia la demanda hasta el periodo siguiente. Por eso tiene que pronosticar.'],
+ piso:['Piso de la tasa nominal','La tasa nominal no puede bajar de cierto nivel, cerca de 0 %. Como r = i − πᴱ, la tasa real mínima es piso − πᴱ: sube si cae la inflación esperada.'],
+ fisher:['Ecuación de Fisher','Tasa real = tasa nominal − inflación esperada: r = i − π<sup>E</sup> (capítulo 1).'],
+ taylor:['Regla de Taylor','Regla que fija la tasa de interés según la desviación de la inflación respecto a la meta (y, en la versión de Taylor de 1993, de la producción). En el modelo se deriva de la optimización del banco: regla de mejor respuesta.'],
+ k:['Coeficiente k','k = αβ/(1 + α²β): cuánta brecha de producción elige el banco por cada punto de inflación esperada sobre la meta.']
+};
+
+const $=id=>document.getElementById(id);
+const nf=x=>{if(!isFinite(x))return '—';const v=Math.abs(x)<0.005?0:x;let s=v.toFixed(2);if(s.indexOf('.')>=0)s=s.replace(/0+$/,'').replace(/\.$/,'');return s.replace('-','−')};
+const pc=x=>nf(x)+'\u00a0%';
+const sg=x=>(x>=0.005?'+':'')+nf(x);
+const np=x=>x<=-0.005?'('+nf(x)+')':nf(x);
+const sub=n=>String(n).replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c]);
+const LET='BCDEFGHIJKLMNOPQRSTUVWXY';
+const H={y:t=>`y<sub>${t}</sub>`,pi:t=>`π<sub>${t}</sub>`,r:t=>`r<sub>${t}</sub>`,i:t=>`i<sub>${t}</sub>`,pe:t=>`π<sup>E</sup><sub>${t}</sub>`,ye:'y<sub>e</sub>',yp:'y′<sub>e</sub>',pt:'π<sup>T</sup>',rs:'r<sub>S</sub>'};
+
+/* ---------- simulación ---------- */
+function sim(P){
+ const al=P.alpha,a=P.a,b=P.beta,chi=P.chi,pT=P.piT,rho=P.fut;
+ let Pv=0,Q=b;
+ for(let j=0;j<600;j++){Q=b+rho*Pv;Pv=(1-chi)**2*Q/(1+al*al*Q)}
+ Q=b+rho*Pv;
+ const k=al*Q/(1+al*al*Q);
+ const A0=YE+a*P.rS;
+ const floor=P.piso==='none'?null:+P.piso;
+ const typ=P.tipo,s=P.tam,ps=typ==='oferta'?1:P.pers,lag=P.lag==='si';
+ const T=[];let piPrev=pT,rPrev=P.rS,Gn=0,end=N;
+ for(let t=0;t<=N;t++){
+  const o={t,d:typ==='demanda'?s*ps**t:0,e:typ==='inflacion'?s*ps**t:0,ye:typ==='oferta'?YE+s:YE,G:Gn};
+  o.A=A0+o.d+o.G;
+  o.piE=chi*pT+(1-chi)*piPrev;
+  o.rPrev=rPrev;
+  o.rSa=(A0+o.d-o.ye)/a;
+  if(lag){
+   o.y=o.A-a*rPrev;
+   o.pi=o.piE+al*(o.y-o.ye)+o.e;
+   o.piE1=chi*pT+(1-chi)*o.pi;
+   const rh=(t===0&&P.diag!=='correcto')?(P.diag==='temporal'?0:1):ps;
+   o.eF=typ==='inflacion'?rh*o.e:0;
+   o.dF=typ==='demanda'?rh*o.d:0;
+   o.yeF=(typ==='oferta'&&t===0&&P.diag==='temporal')?YE:o.ye;
+   o.AF=A0+o.dF;
+   o.u=o.piE1+o.eF-pT;
+   o.yT=o.yeF-k*o.u;
+   o.pT1=o.piE1+o.eF+al*(o.yT-o.yeF);
+   o.rStar=(o.AF-o.yT)/a;
+   o.rMin=floor===null?-Infinity:floor-o.piE1;
+   o.r=Math.max(o.rStar,o.rMin);
+   o.zlb=o.rStar<o.rMin-1e-9;
+   Gn=(o.zlb&&P.fiscal==='si')?o.yT-(o.AF-a*o.r):0;
+   o.Gn=Gn;
+   o.i=o.r+o.piE1;
+   o.rSn=(o.AF-o.yeF)/a;
+   o.yExp=o.AF+Gn-a*o.r;
+   o.piExp=o.piE1+o.eF+al*(o.yExp-o.yeF);
+  }else{
+   o.u=o.piE+o.e-pT;
+   o.yT=o.ye-k*o.u;
+   o.rStar=(o.A-o.yT)/a;
+   o.rMin=floor===null?-Infinity:floor-o.piE;
+   o.r=Math.max(o.rStar,o.rMin);
+   o.zlb=o.rStar<o.rMin-1e-9;
+   if(o.zlb&&P.fiscal==='si'){o.G=o.yT-(o.A-a*o.r);o.A+=o.G}
+   o.y=o.A-a*o.r;
+   o.pi=o.piE+al*(o.y-o.ye)+o.e;
+   o.i=o.r+o.piE;
+   o.rSn=o.rSa;
+  }
+  o.L=(o.y-o.ye)**2+b*(o.pi-pT)**2;
+  T.push(o);
+  piPrev=o.pi;rPrev=o.r;
+  if(Math.abs(o.pi-pT)>12||Math.abs(o.y-o.ye)>12){end=t;break}
+ }
+ const yeLR=typ==='oferta'?YE+s:YE,dLR=(typ==='demanda'&&ps===1)?s:0;
+ return {T,k,Q,A0,end,lag,floor,rSf:(A0+dLR-yeLR)/a,yeLR,stop:end<N};
+}
+function metr(S,P){
+ const T=S.T,pT=P.piT;let mx=0,cum=0,ab=0,L=0;
+ for(const o of T){mx=Math.max(mx,Math.abs(o.pi-pT));cum+=o.y-o.ye;ab+=Math.abs(o.y-o.ye);L+=o.L}
+ let te=null;
+ for(let t=T.length-1;t>=0;t--){const o=T[t];if(Math.abs(o.pi-pT)<0.1&&Math.abs(o.y-o.ye)<0.1)te=t;else break}
+ const last=T[T.length-1];
+ const div=S.stop||(Math.abs(last.pi-pT)>Math.max(Math.abs(T[0].pi-pT),0.5)+0.5);
+ const phi=(1-P.chi)*S.k/P.a;
+ return {dr0:T[0].r-P.rS,mx,cum,ab,L,te,div,phi,iphi:phi+1-P.chi};
+}
+
+/* ---------- estado ---------- */
+let P={...DEF},S,STEPS=[],s=0,ref=null,cmp='tipo',timer=null,R,QS={},ANS={},sigA='',qOpen=null,quiz=true,last='inflacion',af=0,mod='',VIS=[],QA={};
+const RSL='r<tspan font-size="10" dy="3">S</tspan>',RSL2='r′<tspan font-size="10" dy="3">S</tspan>';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function steps(){
+ const st=[{k:'ini',t:-1}];
+ for(const o of S.T){if(S.lag){st.push({k:'res',t:o.t});if(o.t<S.end)st.push({k:'dec',t:o.t})}else st.push({k:'both',t:o.t})}
+ return st;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({P,s,cmp,quiz,last,math:$('st-md').open,mod,vis:VIS,qa:QA}))}catch(e){}}
+const matchEsc=()=>ESC.find(e=>{const q={...DEF,...e.o};return Object.keys(q).every(k=>q[k]===P[k])});
+const conv=o=>Math.abs(o.y-o.ye)<0.05&&Math.abs(o.pi-P.piT)<0.05;
+const letter=(t,cv)=>cv?'Z':(LET[t]||'');
+
+/* ---------- preguntas de predicción ---------- */
+function qRate(o){
+ const d=o.r-P.rS,ans=d>0.005?0:d<-0.005?1:2;
+ let w=d>0.005?`La sube de ${pc(P.rS)} a ${pc(o.r)}.`:d<-0.005?`La baja de ${pc(P.rS)} a ${pc(o.r)}.`:`La deja en ${pc(o.r)}.`;
+ if(o.zlb)w+=` Querría llevarla hasta ${pc(o.rStar)}, pero el piso de la tasa nominal no lo permite.`;
+ else{
+  w+=Math.abs(o.u)>0.005?` Espera que la inflación ${S.lag?'del próximo periodo':'de hoy'} quede ${o.u>0?'sobre':'bajo'} la meta, así que busca una brecha de producción ${o.u>0?'negativa: enfría la economía':'positiva: la estimula'}.`:' La inflación esperada ya está en la meta: solo busca dejar la producción en su equilibrio.';
+  if(Math.abs(o.rSn-P.rS)>0.005)w+=` Además, la tasa estabilizadora pasa a ${pc(o.rSn)} porque ${P.tipo==='oferta'?'cambió la producción de equilibrio':'la IS se desplazó'}.`;
+ }
+ const no=['Subirla enfría la demanda: el banco solo lo hace si espera inflación por encima de la meta o si la tasa estabilizadora subió.','Bajarla estimula la demanda: el banco solo lo hace si espera inflación por debajo de la meta o si la tasa estabilizadora bajó.','Dejarla igual solo es óptimo si la inflación esperada ya está en la meta y la tasa estabilizadora no cambió.'];
+ return {q:'¿Qué hará el banco central con la tasa real?',o:['La sube','La baja','La deja igual'],a:ans,w,no};
+}
+function qY(o1,o0){
+ const g=o1.y-o1.ye,ans=g>0.005?0:g<-0.005?2:1,ye=P.tipo==='oferta'?'y′ₑ':'yₑ';
+ const st=o0.r>o1.rSa+0.005?'restrictiva y enfría la demanda':o0.r<o1.rSa-0.005?'expansiva y anima la demanda':'neutral';
+ const nY='La producción del periodo 1 la decide la tasa del periodo 0 frente a la estabilizadora (por el rezago): y<sub>1</sub> − y<sub>e</sub> = −a(r<sub>0</sub> − r<sub>S</sub>). Una tasa por encima de r<sub>S</sub> la deja por debajo de y<sub>e</sub>; por debajo de r<sub>S</sub>, por encima.';
+ return {q:'¿Dónde quedará la producción en el periodo 1?',o:[`Por encima de ${ye}`,`En ${ye}`,`Por debajo de ${ye}`],a:ans,no:[nY,nY,nY],
+  w:`Queda en ${nf(o1.y)} (brecha de ${sg(g)}\u00a0%). La tasa ${H.r(0)} = ${pc(o0.r)} hace efecto ahora y, frente a la estabilizadora de ${pc(o1.rSa)}, es ${st}.`+(Math.abs(o1.G)>0.005?` El estímulo fiscal suma ${nf(o1.G)}.`:'')};
+}
+function qPi(oB,oA){
+ const d=oB.pi-oA.pi,ans=d>0.005?0:d<-0.005?2:1,tb=oB.t,ex=Math.abs(oB.e)>0.005,gp=oB.y-oB.ye;
+ const why=Math.abs(gp)<0.005?'sin brecha de producción, la inflación no recibe empujón':gp<0?'con la producción bajo su equilibrio, la inflación se frena':'con la producción sobre su equilibrio, la inflación se acelera';
+ const nP='La inflación de cada periodo parte de la esperada y se mueve con la brecha: π − π<sup>E</sup> = α(y − y<sub>e</sub>). Con brecha negativa baja; con brecha positiva sube; también cuentan el choque que siga activo y, si hay anclaje, el tirón de la meta sobre las expectativas.';
+ return {q:`¿Cómo será la inflación del periodo ${tb} frente a la del periodo ${oA.t}?`,o:['Más alta','Igual','Más baja'],a:ans,no:[nP,nP,nP],
+  w:`${H.pi(tb)} = ${H.pe(tb)} + α(${H.y(tb)} − ${oB.ye===YE?H.ye:H.yp})${ex?' + choque':''} = ${nf(oB.piE)} + ${nf(P.alpha)}·${np(gp)}${ex?' + '+np(oB.e):''} = ${pc(oB.pi)}, frente a ${pc(oA.pi)}: ${why}${ex?` y el choque todavía suma ${sg(oB.e)}\u00a0pp`:''}${P.chi>0?'; las expectativas, en parte ancladas, también la acercan a la meta':''}.`};
+}
+function questions(){
+ const Q={};if(Math.abs(P.tam)<0.001)return Q;
+ const T=S.T,ix=(k,t)=>STEPS.findIndex(z=>z.k===k&&z.t===t),put=(i,q)=>{if(i>0)Q[i]=q};
+ if(S.lag){put(ix('dec',0),qRate(T[0]));if(T[1])put(ix('res',1),qY(T[1],T[0]));if(T[2])put(ix('res',2),qPi(T[2],T[1]))}
+ else{put(ix('both',0),qRate(T[0]));if(T[1])put(ix('both',1),qPi(T[1],T[0]))}
+ return Q;
+}
+
+/* ---------- dibujo ---------- */
+function nice(x){const p=10**Math.floor(Math.log10(x)),f=x/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function ticks(r,n){const st=nice((r[1]-r[0])/n),out=[];for(let v=Math.ceil(r[0]/st)*st;v<=r[1]+1e-9;v+=st)out.push(+v.toFixed(6));return out}
+const tf=v=>(Math.abs(v-Math.round(v))<1e-6?String(Math.round(v)):v.toFixed(1)).replace('-','−');
+function rng(vals,minSpan,lo0,hi0){
+ let lo=Math.min(...vals),hi=Math.max(...vals);
+ lo=Math.max(lo,lo0);hi=Math.min(hi,hi0);
+ if(hi-lo<minSpan){const c=(hi+lo)/2;lo=c-minSpan/2;hi=c+minSpan/2}
+ const p=(hi-lo)*0.12;return [lo-p,hi+p];
+}
+function clip(x0,y0,x1,y1,xr,yr){
+ let t0=0,t1=1;const dx=x1-x0,dy=y1-y0;
+ const p=[-dx,dx,-dy,dy],q=[x0-xr[0],xr[1]-x0,y0-yr[0],yr[1]-y0];
+ for(let i=0;i<4;i++){if(p[i]===0){if(q[i]<0)return null}else{const r=q[i]/p[i];if(p[i]<0){if(r>t1)return null;if(r>t0)t0=r}else{if(r<t0)return null;if(r<t1)t1=r}}}
+ return [x0+t0*dx,y0+t0*dy,x0+t1*dx,y0+t1*dy];
+}
+function plot(svg,h,xr,yr,o){
+ const W=Math.max(240,svg.clientWidth||svg.parentNode.clientWidth),m={l:40,r:24,t:22,b:26};
+ const X=v=>m.l+(v-xr[0])/(xr[1]-xr[0])*(W-m.l-m.r);
+ const Y=v=>h-m.b-(v-yr[0])/(yr[1]-yr[0])*(h-m.t-m.b);
+ const id=svg.id,f1=v=>v.toFixed(1);
+ const op=a=>a<0.999?` style="opacity:${Math.max(0,a).toFixed(3)}"`:'';
+ const ln=(x0,y0,x1,y1,c,a=1,ex='')=>`<line class="${c}" x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}"${ex}${op(a)}/>`;
+ let g=`<defs><clipPath id="${id}c"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${h-m.t-m.b}"/></clipPath><marker id="${id}m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>`;
+ for(const v of ticks(yr,o.yn||5))g+=ln(m.l,Y(v),W-m.r,Y(v),'gr')+`<text class="tk" x="${m.l-6}" y="${f1(Y(v)+4)}" text-anchor="end">${tf(v)}</text>`;
+ for(const v of (o.xt||ticks(xr,o.xn||5)))g+=ln(X(v),m.t,X(v),h-m.b,'gr')+`<text class="tk" x="${f1(X(v))}" y="${h-m.b+17}" text-anchor="middle">${tf(v)}</text>`;
+ g+=ln(m.l,m.t,m.l,h-m.b,'ax')+ln(m.l,h-m.b,W-m.r,h-m.b,'ax');
+ g+=`<text class="axl" x="${m.l}" y="${m.t-8}" text-anchor="middle">${o.yl}</text><text class="axl" x="${W-m.r+6}" y="${h-m.b+4}">${o.xl}</text>`;
+ let body='',labs='';
+ const lab=(x,y,txt,c,anc='start',a=1)=>{labs+=`<text class="lb ${c}" x="${f1(x)}" y="${f1(y)}" text-anchor="${anc}"${op(a)}>${txt}</text>`};
+ for(const it of o.items){
+  const a=it.a===undefined?1:Math.max(0,Math.min(1,it.a));
+  if(it.k==='h'){if(it.v<yr[0]||it.v>yr[1])continue;body+=ln(m.l,Y(it.v),W-m.r,Y(it.v),it.c||'c-gd',a);if(it.lab)lab(m.l+5,Y(it.v)-5,it.lab,it.tc||'t-gd','start',a)}
+  else if(it.k==='v'){if(it.v<xr[0]||it.v>xr[1])continue;body+=ln(X(it.v),m.t,X(it.v),h-m.b,it.c||'c-gd',a);if(it.lab)lab(X(it.v)+4,m.t+12,it.lab,it.tc||'t-gd','start',a)}
+  else if(it.k==='ln'){
+   const y0=it.f(xr[0]),y1=it.f(xr[1]),cl=clip(xr[0],y0,xr[1],y1,xr,yr);if(!cl)continue;
+   if(a<0.02)continue;
+   body+=ln(X(cl[0]),Y(cl[1]),X(cl[0]+(cl[2]-cl[0])*a),Y(cl[1]+(cl[3]-cl[1])*a),it.c);
+   if(it.lab){const px=X(cl[2]),py=Y(cl[3]),off=(it.lo||0)*15;
+    if(py<m.t+14)lab(px-5,py+15+off,it.lab,it.tc,'end',a);else lab(px-5,py-8-off,it.lab,it.tc,'end',a)}
+  }
+  else if(it.k==='seg'){if(a<0.02)continue;body+=ln(X(it.x0),Y(it.y0),X(it.x0+(it.x1-it.x0)*a),Y(it.y0+(it.y1-it.y0)*a),it.c,1,it.ar?` marker-end="url(#${id}m)"`:'')}
+  else if(it.k==='tr'){
+   const n=it.p.length;
+   for(let j=1;j<n;j++){
+    let x0=X(it.p[j-1][0]),y0=Y(it.p[j-1][1]),x1=X(it.p[j][0]),y1=Y(it.p[j][1]);const D=Math.hypot(x1-x0,y1-y0);
+    if(D<14)continue;const ux=(x1-x0)/D,uy=(y1-y0)/D;x0+=ux*7;y0+=uy*7;x1-=ux*8;y1-=uy*8;
+    if(j===n-1&&a<1){if(a<0.1)continue;x1=x0+(x1-x0)*a;y1=y0+(y1-y0)*a}
+    body+=ln(x0,y0,x1,y1,'c-tr',1,` marker-end="url(#${id}m)"`);
+   }
+  }
+  else if(it.k==='el'){const rx=it.rx*(W-m.l-m.r)/(xr[1]-xr[0]),ry=it.ry*(h-m.t-m.b)/(yr[1]-yr[0]);if(rx>1&&ry>1)body+=`<ellipse class="${it.c||'c-el'}" cx="${f1(X(it.cx))}" cy="${f1(Y(it.cy))}" rx="${f1(rx)}" ry="${f1(ry)}"${op(a)}/>`}
+  else if(it.k==='ser'){
+   let p=it.p.filter(q=>isFinite(q[1]));
+   if(a<1&&p.length>1){const q0=p[p.length-2],q1=p[p.length-1];p=[...p.slice(0,-1),[q0[0]+(q1[0]-q0[0])*a,q0[1]+(q1[1]-q0[1])*a]]}
+   const pts=p.map(q=>`${f1(X(q[0]))},${f1(Y(q[1]))}`).join(' ');
+   if(pts)body+=`<polyline class="${it.c}" points="${pts}"/>`;
+   if(it.end&&p.length){const q=p[p.length-1];if(q[1]>=yr[0]&&q[1]<=yr[1])lab(X(q[0])+7,Y(q[1])+4,it.end,it.tc)}
+  }
+  else if(it.k==='pt'){
+   let x=it.x,y=it.y;if(it.from&&a<1){x=it.from[0]+(x-it.from[0])*a;y=it.from[1]+(y-it.from[1])*a}
+   const oa=it.fade?a:1;
+   if(x<xr[0]||x>xr[1]||y<yr[0]||y>yr[1]||oa<0.02)continue;
+   labs+=`<circle class="${it.c}" cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${it.r||5.5}"${op(oa)}/>`;
+   if(it.lab)lab(X(x)+(it.dx??8),Y(y)+(it.dy??-9),it.lab,'t-pt',it.anc||'start',oa);
+  }
+ }
+ svg.setAttribute('viewBox',`0 0 ${W} ${h}`);svg.setAttribute('height',h);
+ svg.innerHTML=g+`<g clip-path="url(#${id}c)">${body}</g>`+labs;
+}
+function ranges(){
+ const T=S.T,xs=[YE,S.yeLR],ps=[P.piT],rs=[P.rS,S.rSf],is=[P.rS,P.rS+P.piT];
+ for(const o of T){xs.push(o.y);ps.push(o.pi);rs.push(o.rPrev);is.push(o.r,o.i);
+  if(S.lag){xs.push(o.yT,o.yExp);ps.push(o.pT1,o.piExp);rs.push(o.r,Math.max(o.rStar,o.r-4),o.rSn)}}
+ if(ref){xs.push(...ref.y);ps.push(...ref.pi);is.push(...ref.r,...ref.i)}
+ return {x:rng(xs,5,YE-8,YE+8),p:rng(ps,4,P.piT-8,P.piT+8),r:rng(rs,4,Math.min(P.rS,S.rSf)-6,Math.max(P.rS,S.rSf)+8),i:rng(is,4,-12,20)};
+}
+function mergePts(arr){
+ const out=[];
+ for(const q of arr){const p=out.find(z=>Math.abs(z.x-q.x)<0.02&&Math.abs(z.y-q.y)<0.02);
+  if(p){if(q.l&&!p.l.split(', ').includes(q.l))p.l=p.l?p.l+', '+q.l:q.l;if(q.c==='p-cur'){p.c='p-cur';p.from=q.from}}else out.push({...q})}
+ return out;
+}
+function draw(e=1){
+ if(!S||mod!=='laboratorio')return;
+ const st=STEPS[s],t=st.t,k=st.k,T=S.T,o=t>=0?T[t]:null,al=P.alpha,pT=P.piT,Q=S.Q,xr=R.x;
+ const mv=k==='res'||k==='both',shock=mv&&t===0,aS=shock?e:1,dc=k==='dec'||k==='both';
+ const small=innerWidth<600,hIS=small?190:210,hPC=small?250:290;
+ /* ---- PC-MR ---- */
+ const it=[{k:'h',v:pT,lab:'πᵀ'},{k:'v',v:YE,lab:'yₑ'}];
+ const sup=P.tipo==='oferta'&&t>=0&&Math.abs(P.tam)>0.001;
+ if(sup)it.push({k:'v',v:YE+P.tam,lab:'y′ₑ',a:aS});
+ const mr=yc=>y=>pT-(y-yc)/(al*Q);
+ if(sup){it.push({k:'ln',f:mr(YE),c:'c-mrf',lab:'MR',tc:'t-mr'});it.push({k:'ln',f:mr(YE+P.tam),c:'c-mr',lab:'MR′',tc:'t-mr',lo:1,a:aS})}
+ else it.push({k:'ln',f:mr(YE),c:'c-mr',lab:'MR',tc:'t-mr'});
+ const pcl=(c,yc)=>y=>c+al*(y-yc),c0=pT,cur=o?o.piE+o.e:null;
+ const same=(c1,y1,c2,y2)=>Math.abs((c1-al*y1)-(c2-al*y2))<0.005;
+ let lo=0;
+ if(!o||!same(c0,YE,cur,o.ye))it.push({k:'ln',f:pcl(c0,YE),c:o?'c-pcf':'c-pc',lab:'PC(πᴱ=πᵀ)',tc:'t-pc',lo:lo++});
+ if(o){
+  const T0=T[0];
+  if(t>=1&&!same(T0.piE+T0.e,T0.ye,cur,o.ye)&&!same(T0.piE+T0.e,T0.ye,c0,YE))it.push({k:'ln',f:pcl(T0.piE+T0.e,T0.ye),c:'c-pcf',lab:P.tipo==='inflacion'?'PC(choque)':'PC(π₀ᴱ)',tc:'t-pc',lo:lo++});
+  const lb=t===0?(P.tipo==='inflacion'?'PC(choque)':(P.tipo==='oferta'?'PC(π₀ᴱ=πᵀ, y′ₑ)':'PC(π₀ᴱ=πᵀ)')):`PC(π${sub(t)}ᴱ=π${sub(t-1)})`;
+  let fc=null,fl='';
+  if(k==='dec'){fc=o.piE1+o.eF;fl=`PC(π${sub(t+1)}ᴱ=π${sub(t)})`+(Math.abs(o.eF)>0.005?'+choque':'')}
+  if(fc!==null&&same(fc,o.yeF,cur,o.ye))it.push({k:'ln',f:pcl(cur,o.ye),c:'c-pcd',lab:lb+' = '+fl,tc:'t-pc',lo:lo++});
+  else{it.push({k:'ln',f:pcl(cur,o.ye),c:'c-pc',lab:lb,tc:'t-pc',lo:lo++,a:shock&&!same(c0,YE,cur,o.ye)?e:1});if(fc!==null)it.push({k:'ln',f:pcl(fc,o.yeF),c:'c-pcd',lab:fl,tc:'t-pc',lo:lo++,a:e})}
+ }
+ const path=[[YE,pT]];for(let j=0;j<=t&&j<T.length;j++)path.push([T[j].y,T[j].pi]);
+ let tg=null;
+ if(o&&dc){
+  const cx=k==='dec'?o.yeF:o.ye,ty=k==='dec'?o.yT:o.y,tp=k==='dec'?o.pT1:o.pi;
+  if(!(k==='both'&&o.zlb)){const L=(ty-cx)**2+Q*(tp-pT)**2;if(L>1e-4)it.push({k:'el',cx,cy:pT,rx:Math.sqrt(L),ry:Math.sqrt(L/Q),a:e})}
+  if(k==='dec'){tg={x:o.yT,y:o.pT1};it.push({k:'seg',x0:o.y,y0:o.pi,x1:o.yT,y1:o.pT1,c:'c-int',ar:true,a:e})}
+ }
+ it.push({k:'tr',p:path,a:mv?e:1});
+ const P2=[{x:YE,y:pT,l:'A',c:'p-old'}];
+ for(let j=0;j<=t&&j<T.length;j++){const q=T[j],isc=j===t,cv=conv(q)&&j>0&&isc;P2.push({x:q.y,y:q.pi,l:(j<=5||isc)?letter(j,cv):'',c:isc?'p-cur':'p-old',from:isc&&mv?(j===0?[YE,pT]:[T[j-1].y,T[j-1].pi]):null})}
+ mergePts(P2).forEach(q=>it.push({k:'pt',x:q.x,y:q.y,c:q.c,lab:q.l,r:q.c==='p-cur'?7:5,from:q.from,a:q.from?e:1}));
+ if(tg){const nl=LET[t+1]||'';
+  if(o.zlb&&P.fiscal!=='si'){it.push({k:'pt',x:tg.x,y:tg.y,c:'p-tgt',lab:nl+'′',a:e,fade:1});it.push({k:'pt',x:o.yExp,y:o.piExp,c:'p-exp',lab:nl,dy:16,a:e,fade:1})}
+  else it.push({k:'pt',x:tg.x,y:tg.y,c:'p-tgt',lab:nl,a:e,fade:1});
+ }
+ plot($('gPC'),hPC,xr,R.p,{yl:'π',xl:'y',items:it});
+ /* ---- IS ---- */
+ const ii=[],isl=A=>y=>(A-y)/P.a,A0=S.A0,dSh=o&&Math.abs(o.d)>0.005;
+ ii.push({k:'h',v:P.rS,lab:RSL});
+ if(t>=0&&Math.abs(S.rSf-P.rS)>0.005)ii.push({k:'h',v:S.rSf,lab:RSL2,a:aS});
+ ii.push({k:'v',v:YE});
+ if(sup)ii.push({k:'v',v:YE+P.tam,a:aS});
+ ii.push({k:'ln',f:isl(A0),c:dSh?'c-isf':'c-is',lab:'IS',tc:'t-is'});
+ let il=1;
+ if(dSh)ii.push({k:'ln',f:isl(A0+o.d),c:'c-is',lab:'IS′',tc:'t-is',lo:il++,a:aS});
+ if(o&&mv&&Math.abs(o.G)>0.005)ii.push({k:'ln',f:isl(o.A),c:'c-fis',lab:'IS + ΔG',tc:'t-fis',lo:il++});
+ if(o&&k==='dec'){
+  if(Math.abs(o.AF-A0)>0.005&&Math.abs(o.AF-(A0+o.d))>0.005)ii.push({k:'ln',f:isl(o.AF),c:'c-isd',lab:'IS esperada',tc:'t-is',lo:il++,a:e});
+  if(Math.abs(o.Gn)>0.005)ii.push({k:'ln',f:isl(o.AF+o.Gn),c:'c-fis',lab:'IS + ΔG',tc:'t-fis',lo:il++,a:e});
+ }
+ if(o&&dc&&S.floor!==null&&(o.zlb||o.r-o.rMin<1.5))ii.push({k:'h',v:o.rMin,c:'c-zlb',lab:'r mín = piso − πᴱ',tc:'t-mr',a:e});
+ if(o&&dc)ii.push({k:'h',v:o.r,c:'c-int',lab:'r'+sub(t),tc:'t-mr',a:e});
+ const ipath=[[YE,P.rS]],IP=[{x:YE,y:P.rS,l:'A',c:'p-old'}];
+ for(let j=0;j<=t&&j<T.length;j++){const q=T[j],ry=S.lag?q.rPrev:q.r,isc=j===t&&k!=='dec',cv=conv(q)&&j>0&&j===t;
+  ipath.push([q.y,ry]);
+  let fr=null;if(isc&&mv)fr=j===0?[YE,P.rS]:S.lag?[T[j-1].yT,T[j-1].r]:[T[j-1].y,T[j-1].r];
+  IP.push({x:q.y,y:ry,l:(j<=5||j===t)?letter(j,cv):'',c:isc?'p-cur':'p-old',from:fr})}
+ ii.push({k:'tr',p:ipath,a:mv?e:1});
+ mergePts(IP).forEach(q=>ii.push({k:'pt',x:q.x,y:q.y,c:q.c,lab:q.l,r:q.c==='p-cur'?7:5,from:q.from,a:q.from?e:1}));
+ if(o&&k==='dec'){const nl=LET[t+1]||'',fr=[o.y,o.rPrev];
+  if(o.zlb&&P.fiscal!=='si'){ii.push({k:'pt',x:o.yT,y:o.rStar,c:'p-tgt',lab:nl+'′',a:e,fade:1});ii.push({k:'pt',x:o.yExp,y:o.r,c:'p-cur',lab:nl,r:7,from:fr,a:e})}
+  else ii.push({k:'pt',x:o.yT,y:o.r,c:'p-cur',lab:nl,r:7,from:fr,a:e});
+ }
+ plot($('gIS'),hIS,xr,R.r,{yl:'r',xl:'y',items:ii});
+ /* ---- en el tiempo ---- */
+ const tx=[-2,0,2,4,6,8,10,12,14],xi=[-2,N];
+ const full=f=>[[-2,f(null)],[-1,f(null)],...T.map(q=>[q.t,f(q)])];
+ const cut=(arr,n)=>arr.filter(q=>q[0]<=n);
+ const aPY=mv?e:1,aR=dc?e:1,nR=dc?t:t-1;
+ const irf=(svg,yr,lv,ser,yl)=>{
+  const its=[{k:'h',v:lv.v,lab:lv.l},...(lv.v2!==undefined&&t>=0?[{k:'h',v:lv.v2,lab:lv.l2}]:[]),{k:'v',v:0,lab:'choque'}];
+  if(ref)ser.forEach(z=>{if(z.ref)its.push({k:'ser',p:z.ref,c:'s-ref'})});
+  ser.forEach(z=>{its.push({k:'ser',p:z.p,c:`ser ${z.c} gh`});const pp=cut(z.p,z.n);its.push({k:'ser',p:pp,c:`ser ${z.c}`,end:z.lab,tc:z.tc,a:z.a});
+   if(pp.length&&z.dot){const q=pp[pp.length-1],q0=pp.length>1?pp[pp.length-2]:q;its.push({k:'pt',x:q[0],y:q[1],c:'p-cur',r:5,from:q0,a:z.a})}});
+  plot(svg,130,xi,yr,{yl,xl:'t',xt:tx,yn:4,items:its});
+ };
+ const rp=a=>a.map((v,j)=>[j-2,v]);
+ irf($('gPi'),R.p,{v:pT,l:'πᵀ'},[{p:full(q=>q?q.pi:pT),n:t,a:aPY,c:'s-pi',dot:true,ref:ref&&rp(ref.pi)}],'π');
+ irf($('gY'),R.x,{v:YE,l:'yₑ',v2:P.tipo==='oferta'&&Math.abs(P.tam)>0.001?YE+P.tam:undefined,l2:'y′ₑ'},[{p:full(q=>q?q.y:YE),n:t,a:aPY,c:'s-y',dot:true,ref:ref&&rp(ref.y)}],'y');
+ irf($('gR'),R.i,{v:P.rS,l:RSL,v2:Math.abs(S.rSf-P.rS)>0.005?S.rSf:undefined,l2:RSL2},[
+  {p:full(q=>q?q.r:P.rS),n:nR,a:aR,c:'s-r',dot:true,lab:'r',tc:'t-mr',ref:ref&&rp(ref.r)},
+  {p:full(q=>q?q.i:P.rS+pT),n:nR,a:aR,c:'s-i',lab:'i',tc:'t-mr',ref:ref&&rp(ref.i)}],'%');
+ $('gPC').setAttribute('aria-label',o?`Diagrama PC-MR: inflación ${nf(o.pi)}\u00a0% con producción ${nf(o.y)}`:'Diagrama PC-MR en el equilibrio inicial');
+}
+function animate(){
+ cancelAnimationFrame(af);
+ if(RM.matches){draw(1);return}
+ const t0=performance.now();
+ const f=now=>{const x=Math.min(1,(now-t0)/560);draw(1-(1-x)**3);if(x<1)af=requestAnimationFrame(f)};
+ af=requestAnimationFrame(f);
+}
+
+/* ---------- narración ---------- */
+const G=(k,l)=>`<button type="button" class="g${k==='pc'?' k-pc':k==='mr'?' k-mr':k==='is'?' k-is':''}" data-g="${k}">${l}</button>`;
+const gapT=g=>Math.abs(g)<0.005?'sin brecha':`brecha de ${sg(g)}\u00a0%`;
+const mov=(a,b)=>a>b+0.005?'sube':a<b-0.005?'baja':'se mantiene';
+function persTxt(){
+ if(P.tipo==='oferta')return '';
+ if(P.pers===0)return ' El choque dura un solo periodo.';
+ if(P.pers===1)return ' El choque es permanente.';
+ return ` El choque se disipa: cada periodo conserva el ${Math.round(P.pers*100)}\u00a0% de su tamaño.`;
+}
+function shockH(){
+ const s=P.tam,up=s>0;
+ if(Math.abs(s)<0.001)return 'No hay choque';
+ if(P.tipo==='inflacion')return `Un choque de ${sg(s)}\u00a0pp ${up?'sube':'baja'} la curva de Phillips`;
+ if(P.tipo==='demanda')return `La demanda ${up?'sube':'cae'}: la IS se desplaza a la ${up?'derecha':'izquierda'}`;
+ return `La producción de equilibrio ${up?'sube':'baja'} a ${nf(YE+s)}`;
+}
+function iniS(){
+ return {kick:'<b>Inicio</b> · equilibrio',h:'La economía parte del equilibrio',
+  b:`<p>En el punto A la producción está en su ${G('ye','nivel de equilibrio')}, la inflación en la ${G('pit','meta')} y la tasa real en la ${G('rs','estabilizadora')}. Es el ${G('dicha','punto de dicha')} del banco central: no tiene nada que corregir.</p><p>Pulsa <b>Siguiente</b> para que llegue el choque.</p>`,
+  m:[`y = ${H.ye} = 100`,`π = ${H.pt} = ${pc(P.piT)}`,`r = ${H.rs} = ${pc(P.rS)}; i = r + π<sup>E</sup> = ${pc(P.rS+P.piT)}`]};
+}
+function shockS(o){
+ const s=P.tam,up=s>0,al=P.alpha,kick='<b>Periodo 0</b> · llega el choque',h=shockH();
+ if(Math.abs(s)<0.001)return {kick,h,b:'<p>Con tamaño 0 la economía se queda en A. Mueve el deslizador «Tamaño del choque».</p>',m:[]};
+ if(P.tipo==='inflacion')return {kick,h,
+  b:`<p>${up?'Algo encarece la producción: una sequía que sube los alimentos o una ronda de alzas salariales.':'Algo abarata la producción, como una caída pasajera del precio de la energía.'} La tasa de este periodo ya estaba fijada, así que la producción no se mueve: solo ${up?'sube':'baja'} la inflación. La economía salta de A a B, fuera de la ${G('mr','MR')}.${persTxt()}</p>`,
+  m:[`${H.pi(0)} = ${H.pe(0)} + α(${H.y(0)} − ${H.ye}) + choque = ${nf(o.piE)} + ${nf(al)}·${np(o.y-o.ye)} + ${np(o.e)} = ${pc(o.pi)}`]};
+ if(P.tipo==='demanda')return {kick,h,
+  b:`<p>${up?'Hogares y empresas gastan más, por ejemplo por más confianza.':'Hogares y empresas gastan menos, por ejemplo porque deciden ahorrar más o invertir menos.'} Con la tasa todavía en ${G('rs','r<sub>S</sub>')}, la producción ${up?'sube':'cae'} sobre la nueva ${G('is','IS′')} y, por la ${G('pc','curva de Phillips')}, la inflación ${up?'sube':'baja'}: de A a B.${persTxt()}</p>`,
+  m:[`${H.y(0)} = A + choque − a·${H.rs} = ${nf(S.A0)} + ${np(o.d)} − ${nf(P.a)}·${np(o.rPrev)} = ${nf(o.y)}`,`${H.pi(0)} = ${H.pe(0)} + α(${H.y(0)} − ${H.ye}) = ${nf(o.piE)} + ${nf(al)}·${np(o.y-o.ye)} = ${pc(o.pi)}`]};
+ return {kick,h,
+  b:`<p>${up?'Más productividad o menos poder de negociación salarial permiten':'Menos productividad o más poder de mercado obligan a'} producir ${up?'más':'menos'} sin que cambie la inflación: ${G('ye','y<sub>e</sub>')} pasa a y′<sub>e</sub>. Las PC se redibujan alrededor del nuevo equilibrio y la ${G('mr','MR')} se traslada a MR′. La producción sigue en 100, ahora ${up?'por debajo':'por encima'} de y′<sub>e</sub>, así que la inflación ${up?'baja':'sube'}: de A a B.</p>`,
+  m:[`${H.pi(0)} = ${H.pe(0)} + α(${H.y(0)} − ${H.yp}) = ${nf(o.piE)} + ${nf(al)}·(${nf(o.y)} − ${nf(o.ye)}) = ${pc(o.pi)}`]};
+}
+function decS(o){
+ const t=o.t,n=t+1,T=S.T,prev=t===0?P.rS:T[t-1].r,nl=LET[n]||'',d=o.r-prev;
+ const mrN=P.tipo==='oferta'&&o.yeF!==YE?'MR′':'MR',yeN=o.yeF===YE?H.ye:H.yp;
+ const kick=`<b>Periodo ${t}</b> · decide el banco central`;
+ const h=o.zlb?`La tasa nominal llega al piso de ${pc(S.floor)}`:Math.abs(d)<0.005?`El banco central mantiene la tasa real en ${pc(o.r)}`:`El banco central ${d>0?'sube':'baja'} la tasa real a ${pc(o.r)}`;
+ const f1=`La ${G('pc','PC')} del periodo ${n} pasará por ${G('pie','π<sup>E</sup>')} = ${pc(o.piE1)}${P.chi>0?', en parte anclada a la meta':', la inflación de hoy'}${Math.abs(o.eF)>0.005?`, y el choque seguirá sumando ${sg(o.eF)}\u00a0pp`:''}.`;
+ const f2=Math.abs(o.u)<0.005?`Esa PC ya pasa por la meta: le basta con llevar la producción a ${yeN}.`:`Sobre esa PC escoge el punto de la ${G('mr',mrN)} que toca su ${G('el','elipse de pérdida')} más pequeña: ${nl}, con y = ${nf(o.yT)} y π = ${pc(o.pT1)}.`;
+ let isN='la '+G('is','IS');
+ if(P.tipo==='demanda')isN=Math.abs(o.dF)<0.005?(Math.abs(o.d)>0.005?`la ${G('is','IS')} original, porque cree que el choque desaparece`:`la ${G('is','IS')}`):Math.abs(o.dF-o.d)<0.005?`la ${G('is','IS′')}, porque cree que el choque sigue`:`una ${G('is','IS')} intermedia, porque cree que el choque se disipa`;
+ const stn=Math.abs(o.r-o.rSn)<0.005?'neutral':o.r>o.rSn?'restrictiva':'expansiva';
+ let f3;
+ if(!o.zlb)f3=`Según ${isN}, lograr y = ${nf(o.yT)} exige r = ${pc(o.r)}: una postura ${stn} frente a la estabilizadora de ${pc(o.rSn)}. Por el ${G('rez','rezago')}, debe fijarla hoy. Tasa nominal: i = r + π<sup>E</sup> = ${pc(o.i)}.`;
+ else{
+  f3=`Necesitaría r = ${pc(o.rStar)}, es decir i = ${pc(o.rStar+o.piE1)}, pero el ${G('piso','piso')} no deja bajar i de ${pc(S.floor)}: la tasa real se queda en ${pc(o.r)}${o.r>o.rSn?', todavía restrictiva':''}.`;
+  f3+=P.fiscal==='si'?` El gobierno cubre la diferencia con un estímulo fiscal ΔG = ${nf(o.Gn)}: la IS se desplaza lo justo para llegar a ${nl}.`:o.piE1<0?' Con deflación esperada la tasa real mínima sube: la demanda seguirá débil. Es la trampa de deflación.':` La economía no llegará a ${nl}′ sino a ${nl}.`;
+ }
+ let x='';
+ if(t===0&&P.diag!=='correcto'&&S.rC!==undefined){const w=o.r-S.rC;x+=Math.abs(w)<0.005?`<p>Lo diagnostica como ${P.diag} y en este caso acierta.</p>`:`<p class="warn">Se equivoca de diagnóstico: cree que el choque es ${P.diag}. La tasa queda ${w<0?'demasiado baja':'demasiado alta'}; con el diagnóstico correcto sería ${pc(S.rC)}.</p>`}
+ if(t===0&&P.fut>0)x+=`<p>Como también pondera las pérdidas futuras, actúa como si β fuera ${nf(S.Q)} en vez de ${nf(P.beta)}: reacciona con más fuerza hoy.</p>`;
+ const kf=P.fut>0?'αQ ⁄ (1 + α²Q)':'αβ ⁄ (1 + α²β)';
+ return {kick,h,
+  b:`<ol class="rut"><li><b>Pronostica.</b> ${f1}</li><li><b>Elige.</b> ${f2}</li><li><b>Fija la tasa.</b> ${f3}</li></ol>`+x,
+  m:[`${H.pe(n)} = ${P.chi>0?`χπ<sup>T</sup> + (1 − χ)${H.pi(t)}`:H.pi(t)} = ${pc(o.piE1)}`,
+   `${H.y(n)} = ${yeN} − k(${H.pe(n)}${Math.abs(o.eF)>0.005?' + choque':''} − π<sup>T</sup>) = ${nf(o.yeF)} − ${nf(S.k)}·${np(o.u)} = ${nf(o.yT)}, con k = ${kf} = ${nf(S.k)}`,
+   `${H.r(t)} = (A − ${H.y(n)}) ⁄ a = (${nf(o.AF)} − ${nf(o.yT)}) ⁄ ${nf(P.a)} = ${pc(o.rStar)}`+(o.zlb?`; con el piso, ${H.r(t)} = ${pc(o.r)}`:''),
+   `${H.i(t)} = ${H.r(t)} + ${H.pe(n)} = ${pc(o.i)}`]};
+}
+function resS(o){
+ const t=o.t,q=S.T[t-1],cv=conv(o),L=cv?'Z':(LET[t]||''),ex=Math.abs(o.e)>0.005;
+ const kick=`<b>Periodo ${t}</b> · responde la economía`;
+ const hit=Math.abs(o.y-q.yT)<0.01&&Math.abs(o.pi-q.pT1)<0.01;
+ const spiral=q.zlb&&P.fiscal!=='si'&&o.pi<q.pi-0.005&&o.pi<P.piT;
+ const h=Math.abs(P.tam)<0.001?'Sin choque, la economía sigue en A':cv?`La economía vuelve ${P.tipo==='oferta'?'al nuevo':'al'} equilibrio (Z)`:spiral?'La economía se hunde en la deflación':`La economía llega a ${L}: y = ${nf(o.y)}, π = ${pc(o.pi)}`;
+ let b=`<p>La tasa ${H.r(t-1)} = ${pc(q.r)} ya hizo efecto: la producción ${mov(o.y,q.y)} a ${nf(o.y)} (${gapT(o.y-o.ye)}). Con esa ${G('gap','brecha')}, la inflación ${mov(o.pi,q.pi)} a ${pc(o.pi)}.`;
+ if(Math.abs(o.G)>0.005)b+=` El estímulo fiscal ΔG = ${nf(o.G)} sostiene la demanda.`;
+ b+=hit?' Es el punto que eligió el banco central.':` No es el punto que buscaba el banco central (y = ${nf(q.yT)}, π = ${pc(q.pT1)}) porque ${q.zlb&&P.fiscal!=='si'?'el piso le impidió bajar lo suficiente la tasa':'el choque evolucionó distinto de lo que pronosticó'}.`;
+ b+='</p>';
+ if(cv)b+=`<p>Producción en ${P.tipo==='oferta'?H.yp:H.ye}, inflación en la meta y tasa real en ${pc(o.rSa)}. <a href="#resultado">Ver qué dejó el choque</a>.</p>`;
+ else if(spiral)b+='<p>Cada periodo la inflación esperada baja, la tasa real mínima sube y la demanda cae más: es una espiral deflacionaria. Prueba el estímulo fiscal o el anclaje de expectativas en «Más parámetros».</p>';
+ else if(t===S.end&&S.stop)b+='<p>La simulación se detiene aquí: la economía diverge sin límite.</p>';
+ else if(t===S.end)b+=`<p>Tras ${N} periodos la economía todavía no termina de ajustarse.</p>`;
+ return {kick,h,b,
+  m:[`${H.y(t)} = A − a·${H.r(t-1)} = ${nf(o.A)} − ${nf(P.a)}·${np(o.rPrev)} = ${nf(o.y)}`,
+   `${H.pi(t)} = ${H.pe(t)} + α(${H.y(t)} − ${o.ye===YE?H.ye:H.yp})${ex?' + choque':''} = ${nf(o.piE)} + ${nf(P.alpha)}·${np(o.y-o.ye)}${ex?' + '+np(o.e):''} = ${pc(o.pi)}`]};
+}
+function bothS(o){
+ const t=o.t,s0=P.tam,up=s0>0,cv=t>0&&conv(o),ex=Math.abs(o.e)>0.005;
+ const kick=`<b>Periodo ${t}</b> · ${t===0?'choque y respuesta inmediata':'responde la economía'}`;
+ const neut=t===0&&P.tipo==='demanda'&&Math.abs(o.pi-P.piT)<0.01&&!o.zlb&&Math.abs(s0)>0.001;
+ const h=t===0?(neut?'Sin rezago, el banco neutraliza el choque de demanda':shockH()):cv?'La economía vuelve al equilibrio (Z)':`La economía llega a ${LET[t]||''}: y = ${nf(o.y)}, π = ${pc(o.pi)}`;
+ let b='<p>';
+ if(t===0&&Math.abs(s0)>0.001)b+=(P.tipo==='inflacion'?`Un choque ${up?'inflacionario':'desinflacionario'} ${up?'sube':'baja'} la curva de Phillips.`:P.tipo==='demanda'?`Un choque de demanda ${up?'positivo':'negativo'} desplaza la IS a la ${up?'derecha':'izquierda'}.`:`La producción de equilibrio pasa de 100 a ${nf(YE+s0)} y la MR se traslada a MR′.`)+persTxt()+' ';
+ b+=`Sin ${G('rez','rezago')}, el banco central fija r = ${pc(o.r)} en el mismo periodo y la tasa actúa de inmediato.`;
+ if(o.zlb)b+=` La tasa que necesitaría (${pc(o.rStar)}) está bajo el mínimo que permite el ${G('piso','piso')} (${pc(o.rMin)}).`+(P.fiscal==='si'?` El estímulo fiscal ΔG = ${nf(o.G)} cubre la diferencia.`:'');
+ b+=` Resultado: y = ${nf(o.y)} (${gapT(o.y-o.ye)}) y π = ${pc(o.pi)}.</p>`;
+ if(neut)b+='<p>La IS se desplazó, pero la tasa subió a la nueva estabilizadora y la economía no se movió en el diagrama PC–MR. Por eso, con rezagos reales, pronosticar bien es crucial.</p>';
+ return {kick,h,b,
+  m:[`${H.r(t)} = (A − ${H.y(t)}) ⁄ a = (${nf(o.A)} − ${nf(o.y)}) ⁄ ${nf(P.a)} = ${pc(o.r)}`,
+   `${H.pi(t)} = ${H.pe(t)} + α(${H.y(t)} − ${o.ye===YE?H.ye:H.yp})${ex?' + choque':''} = ${nf(o.piE)} + ${nf(P.alpha)}·${np(o.y-o.ye)}${ex?' + '+np(o.e):''} = ${pc(o.pi)}`]};
+}
+function story(){
+ const st=STEPS[s],t=st.t,o=t>=0?S.T[t]:null;
+ const r=st.k==='ini'?iniS():st.k==='res'?(t===0?shockS(o):resS(o)):st.k==='dec'?decS(o):bothS(o);
+ const q=qOpen!==null?QS[qOpen]:null,a=q?ANS[qOpen]:undefined;
+ const ce=matchEsc();$('case-l').innerHTML=(ce?`<b>${ce.n}</b> · ${ce.f}`:'<b>Escenario propio</b>')+' · <a href="#c-shock">cambiar</a>';
+ rtOn(st,t);$('kick').innerHTML=r.kick;$('cnt').textContent=`Paso ${s+1} de ${STEPS.length}`;
+ $('st-h').innerHTML=r.h;
+ $('st-b').hidden=!!q;$('st-md').hidden=!!q||!r.m.length;$('quiz').hidden=!q;
+ if(q){
+  $('quiz').innerHTML=`<p class="qk">Antes de seguir, predice:</p><p class="q">${q.q}</p><div class="opts">${q.o.map((x,j)=>`<button type="button" data-o="${j}"${a!==undefined?` disabled class="${j===q.a?'ok':j===a?'no':''}"`:''}>${x}</button>`).join('')}</div>`+(a===undefined?'':a===q.a?`<p class="fb"><b class="okt">Correcto.</b> ${q.w}</p>`:`<p class="fb"><b class="not">No exactamente.</b> ${q.no[a]}</p><p class="fb"><b>Lo que ocurre:</b> ${q.w}</p>`);
+ }else{$('st-b').innerHTML=r.b;$('st-m').innerHTML=r.m.map(x=>`<p>${x}</p>`).join('')}
+ const lastS=s>=STEPS.length-1;
+ $('t-next').textContent=q?(a!==undefined?'Ver qué pasa':'Saltar la pregunta'):lastS?'Fin del ajuste':'Siguiente';
+ $('b-next').disabled=lastS&&!q;$('b-prev').disabled=s===0;$('b-ini').disabled=s===0;
+ $('paso').max=STEPS.length-1;$('paso').value=s;
+ $('paso-l').textContent=t>=0?`Periodo ${t}`:'Inicio';
+ const ks=Object.keys(ANS),ok=ks.filter(i=>QS[i]&&QS[i].a===ANS[i]).length;
+ $('score').textContent=quiz&&ks.length?`Aciertos: ${ok} de ${ks.length}`:'';
+}
+
+/* ---------- resultado y comparación ---------- */
+function analysis(){
+ const M=metr(S,P),rm=ref?ref.m:null,est=M.div?'diverge':M.te===null?`> ${N}`:String(M.te);
+ let h;
+ if(Math.abs(P.tam)<0.001)h='Sin choque, la economía se queda en el equilibrio';
+ else if(M.div)h='La economía no logra salir: cae en una espiral deflacionaria';
+ else{const d=M.dr0,pl=x=>Math.abs(x-1)<0.005?'punto':'puntos';
+  const dir=d>0.005?`sube la tasa real ${nf(d)} ${pl(d)}`:d<-0.005?`baja la tasa real ${nf(-d)} ${pl(-d)}`:'no mueve la tasa al inicio';
+  h=`El banco central ${dir} y la economía ${M.te===null?`sigue ajustándose tras ${N} periodos`:`vuelve ${P.tipo==='oferta'?'al nuevo':'al'} equilibrio en ${M.te} periodos`}`}
+ $('an-h').textContent=h;
+ const rf=(f,x)=>rm?`<span class="rf">Referencia: ${f(x)}</span>`:'';
+ const K=[
+  ['Movimiento inicial de la tasa real',sg(M.dr0)+'\u00a0pp','r<sub>0</sub> − r<sub>S</sub>',rf(x=>sg(x)+'\u00a0pp',rm&&rm.dr0)],
+  ['Inflación más lejos de la meta',nf(M.mx)+'\u00a0pp','máx |π − πᵀ|',rf(x=>nf(x)+'\u00a0pp',rm&&rm.mx)],
+  ['Brecha de producción acumulada',nf(M.ab),'Σ|y − yₑ|: puntos de brecha sumados en todos los periodos',rf(x=>nf(x),rm&&rm.ab)],
+  ['Periodos hasta estabilizar',est,'π y brecha a menos de 0.1 de su objetivo',rf(x=>x,rm&&rm.est)]
+ ];
+ $('kpis').innerHTML=K.map(z=>`<div><p class="k">${z[0]}</p><p class="v">${z[1]}</p><p class="d">${z[2]}</p>${z[3]}</div>`).join('');
+ $('an-n').textContent=`Pérdida total del banco central: ${nf(M.L)} (suma de (y − yₑ)² + β(π − πᵀ)² en todos los periodos).`+(S.T.some(z=>z.zlb)?' En algún periodo la tasa nominal toca el piso.':'');
+ $('ref-l').textContent=ref?`Referencia: ${ref.l}. Aparece punteada en gris en los gráficos «En el tiempo».`:'Fija este escenario como referencia y cambia un parámetro: verás las dos trayectorias juntas.';
+ $('b-noref').disabled=!ref;
+ const C=CMP.find(c=>c.id===cmp);
+ const rows=C.v.map(v=>{
+  let q,n,cur;
+  if(cmp==='tipo'){q={...P,...v[1],diag:'correcto',tam:Math.abs(P.tam)<0.001?2:P.tam};n=v[0];cur=P.tipo===v[1].tipo&&(v[1].pers===undefined||v[1].pers===P.pers)}
+  else{q={...P,[cmp]:v};n=`${C.s} = ${nf(v)}`;cur=Math.abs(P[cmp]-v)<1e-9}
+  const Sx=sim(q);return {n,cur,m:metr(Sx,q)};
+ });
+ const cols=[['Tasa inicial',r=>Math.abs(r.m.dr0),r=>sg(r.m.dr0)+'\u00a0pp'],['Inflación máx.',r=>r.m.mx,r=>nf(r.m.mx)+'\u00a0pp'],['Brecha acumulada',r=>r.m.ab,r=>nf(r.m.ab)],['Periodos',r=>r.m.div?N:(r.m.te??N),r=>r.m.div?'diverge':(r.m.te===null?`> ${N}`:r.m.te)],['Pérdida',r=>r.m.L,r=>nf(r.m.L)]];
+ const mx=cols.map(c=>Math.max(1e-9,...rows.map(c[1])));
+ $('cmp').innerHTML=`<thead><tr><th>Variante</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>`+rows.map(r=>`<tr${r.cur?' class="cur"':''}><td class="nm">${r.n}</td>${cols.map((c,j)=>`<td class="num">${c[2](r)}<div class="bar" style="width:${Math.min(100,c[1](r)/mx[j]*100).toFixed(1)}%"></div></td>`).join('')}</tr>`).join('')+'</tbody>';
+ $('cmp-n').innerHTML=C.x;
+ $('tay').innerHTML=`<p class="big">r − r<sub>S</sub> = ${nf(M.phi)}·(π − π<sup>T</sup>)</p><p class="big">i − i<sub>S</sub> = ${nf(M.iphi)}·(π − π<sup>T</sup>)</p><p class="hint">Parámetros del laboratorio: α = ${nf(P.alpha)}, β = ${nf(P.beta)}, a = ${nf(P.a)}${P.chi>0?', χ = '+nf(P.chi):''}${P.fut>0?', 1/(1+δ) = '+nf(P.fut):''}. ${M.iphi>1?'El coeficiente nominal supera 1: se cumple el principio de Taylor.':P.chi>0?'El coeficiente nominal no supera 1 porque, con expectativas ancladas, la inflación esperada sigue menos a la actual.':'El coeficiente nominal no supera 1.'}</p>`;
+}
+
+/* ---------- controles ---------- */
+const units={inflacion:'\u00a0pp',demanda:'\u00a0% del PIB',oferta:'\u00a0% de yₑ'};
+function outTxt(c,v){
+ if(c.id==='tam')return sg(v)+units[P.tipo];
+ if(c.id==='pers')return v===0?'0 · un periodo':v===1?'1 · permanente':nf(v);
+ if(c.id==='rS'||c.id==='piT')return pc(v);
+ if(c.id==='fut')return v===0?'0 · miope':nf(v);
+ return nf(v);
+}
+function build(){
+ const html=c=>c.t==='r'
+  ?`<div class="fld"><div class="rowl"><label for="${c.id}">${c.l}</label><output id="${c.id}-o" for="${c.id}"></output></div><input type="range" id="${c.id}" min="${c.min}" max="${c.max}" step="${c.st}"><p class="hint" id="${c.id}-h"></p></div>`
+  :`<fieldset class="fld"><legend>${c.l}</legend><div class="seg">${c.o.map((x,j)=>`<input type="radio" name="${c.id}" id="${c.id}-${j}" value="${x[0]}"><label for="${c.id}-${j}">${x[1]}</label>`).join('')}</div><p class="hint" id="${c.id}-h"></p></fieldset>`;
+ for(const b of ['c-tam','c-env','c-adv'])$(b).innerHTML=CTRL.filter(c=>c.b===b).map(html).join('');
+ $('caso').innerHTML=ESC.map(e=>`<option value="${e.id}">${e.n} · ${e.f}</option>`).join('')+'<option value="" disabled>Escenario propio</option>';
+ $('cmp-s').innerHTML=CMP.map((c,j)=>`<input type="radio" name="cmp" id="cmp-${j}" value="${c.id}"><label for="cmp-${j}">${c.n}</label>`).join('');
+ $('cards').innerHTML=ESC.map(e=>`<article class="case"><p class="f">${e.f}</p><h4>${e.n}</h4><p class="q">${e.q}</p><p class="o">Qué observar: ${e.ob}</p><details><summary>Ver una respuesta</summary><p>${e.r}</p></details><button class="btn" data-e="${e.id}">Abrir en el laboratorio</button></article>`).join('');
+}
+function writeCtl(){
+ for(const c of CTRL){
+  if(c.t==='r'){$(c.id).value=P[c.id];$(c.id+'-o').textContent=outTxt(c,P[c.id])}
+  else c.o.forEach((x,j)=>{$(`${c.id}-${j}`).checked=P[c.id]===x[0]});
+ }
+ ['inflacion','demanda','oferta'].forEach((v,j)=>{$('tipo-'+j).checked=P.tipo===v});
+ const of=P.tipo==='oferta';
+ [0,0.5,1].forEach((v,j)=>{const el=$('dur-'+j);el.checked=!of&&P.pers===v;el.disabled=of});
+ $('dur-h').textContent=of?'Un choque de oferta es permanente: cambia el equilibrio.':[0,0.5,1].includes(P.pers)?'«Se disipa»: cada periodo conserva la mitad de su tamaño.':`Persistencia ρ = ${nf(P.pers)}, ajustada en «Más parámetros».`;
+ $('pers').disabled=of;
+ $('tam-h').textContent=P.tipo==='inflacion'?'Puntos porcentuales que se suman a la inflación: desplaza la PC.':P.tipo==='demanda'?'Desplazamiento horizontal de la IS, en % del producto.':'Cambio de la producción de equilibrio yₑ, en %.';
+ $('beta-h').textContent=`Más β: el banco prioriza la inflación y la MR se aplana (pendiente −1/(αβ) = ${nf(-1/(P.alpha*P.beta))}).`;
+ $('alpha-h').textContent='Más α: cada punto de brecha mueve más la inflación.';
+ $('pers-h').textContent='0 = dura un periodo; 1 = permanente.';
+ $('diag-h').textContent=P.lag==='no'?'Sin rezago el banco ve el choque al actuar: el diagnóstico no importa.':'Solo afecta la decisión del periodo 0; después el banco observa y corrige.';
+ $('a-h').innerHTML=`Pendiente de la IS: con más a basta mover menos la tasa. A = yₑ + a·r<sub>S</sub> = ${nf(S.A0)}.`;
+ $('chi-h').textContent='0 = adaptativas (capítulo 3); 1 = totalmente ancladas en la meta (capítulo 4).';
+ $('fut-h').textContent=P.fut>0?`Actúa como si β fuera ${nf(S.Q)}.`:'0 = solo mira el próximo periodo (capítulo 3); más alto = más previsor (apéndice 3.5.2).';
+ $('rS-h').innerHTML=`Tasa nominal de equilibrio i<sub>S</sub> = r<sub>S</sub> + πᵀ = ${pc(P.rS+P.piT)}.`;
+ $('piT-h').textContent='Fija la altura de la MR. Una meta mayor da más margen sobre el piso.';
+ $('lag-h').textContent='Un periodo después: yₜ = A − a·rₜ₋₁ (capítulo 3). De inmediato: el caso de la sección 3.3.2.';
+ $('piso-h').textContent='Con i ≥ piso, la tasa real no puede bajar de piso − πᴱ.';
+ $('fiscal-h').textContent=P.piso==='none'?'Sin piso nunca hace falta.':'El gobierno mueve la IS solo si la tasa no alcanza.';
+ const e=matchEsc();$('caso').value=e?e.id:'';
+ CMP.forEach((c,j)=>{$(`cmp-${j}`).checked=c.id===cmp});
+ $('quiz-on').checked=quiz;
+}
+function readCtl(){
+ for(const c of CTRL){
+  if(c.t==='r')P[c.id]=+$(c.id).value;
+  else{const el=document.querySelector(`input[name="${c.id}"]:checked`);if(el)P[c.id]=el.value}
+ }
+ const tp=document.querySelector('input[name="tipo"]:checked');if(tp)P.tipo=tp.value;
+}
+function recompute(){
+ S=sim(P);
+ if(P.diag!=='correcto'&&S.lag)S.rC=sim({...P,diag:'correcto'}).T[0].r;
+ STEPS=steps();s=Math.max(0,Math.min(s,STEPS.length-1));R=ranges();
+ const sig=JSON.stringify(P);if(sig!==sigA){sigA=sig;ANS={};qOpen=null}
+ QS=questions();
+}
+function render(){story();draw();analysis();writeCtl();save()}
+function go(n,anim){
+ const prev=s;s=Math.max(0,Math.min(STEPS.length-1,n));qOpen=null;story();
+ if(anim&&s===prev+1)animate();else{cancelAnimationFrame(af);draw()}
+ save();
+}
+function next(){
+ if(qOpen!==null){go(qOpen,true);return}
+ if(s>=STEPS.length-1)return;
+ const n=s+1;
+ if(quiz&&QS[n]&&!(n in ANS)){qOpen=n;stop();story();return}
+ go(n,true);
+}
+function stop(){if(timer){clearInterval(timer);timer=null}$('t-play').textContent='Reproducir';$('i-play').innerHTML='<path d="M7 5v14l11-7z"/>';$('b-play').setAttribute('aria-label','Reproducir todo')}
+function play(){
+ if(timer){stop();return}
+ if(s>=STEPS.length-1)go(0);
+ $('t-play').textContent='Pausa';$('i-play').innerHTML='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';$('b-play').setAttribute('aria-label','Pausar');
+ timer=setInterval(()=>{if(s>=STEPS.length-1||qOpen!==null){stop();return}next()},1700);
+}
+function loadEsc(id){const e=ESC.find(z=>z.id===id);if(!e)return;stop();P={...DEF,...e.o};last=id;sigA='';s=1;recompute();render()}
+
+/* ---------- glosario ---------- */
+const pop=$('pop');let gcur=null;
+function showPop(b){
+ const d=GL[b.dataset.g];if(!d)return;
+ pop.innerHTML=`<b>${d[0]}</b>${d[1]}`;pop.hidden=false;gcur=b;
+ const r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);pop.style.width=w+'px';
+ const x=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2));
+ pop.style.left=(x+scrollX)+'px';pop.style.top=(r.bottom+8+scrollY)+'px';
+}
+function hidePop(){pop.hidden=true;gcur=null}
+
+/* ---------- curso: módulos ---------- */
+const MODS=[['inicio','Orientación','Qué vas a estudiar, lo que necesitas saber y cómo se conectan las ecuaciones.'],['is','La IS','La tasa de interés mueve la demanda, con un periodo de rezago.'],['pc','Curva de Phillips','La brecha y las expectativas explican la inflación.'],['mr','Regla monetaria','El banco minimiza su pérdida: derivación de la MR.'],['taylor','Regla de Taylor','De la producción deseada a la tasa de interés.'],['laboratorio','Laboratorio','Choques periodo a periodo, con predicciones.'],['casos','Casos','Los choques del libro, comparados y para pensar.'],['repaso','Repaso','Ideas clave, prueba final, glosario y fuentes.']];
+const FQ=['f1','f2','f3','f4','f5','f6','f7','f8'];
+const QZ={
+ is:{q:'La tasa real sube de 3 % a 4 % y a = 1. ¿Qué le pasa a la producción?',o:[
+  ['Cae 1 punto, pero en el periodo siguiente',1,'En la IS del modelo, y<sub>t</sub> depende de r<sub>t−1</sub>: la subida de hoy reduce el gasto un periodo después, en a × 1 = 1 punto.'],
+  ['Cae 1 punto en el mismo periodo',0,'La tasa actúa con un periodo de rezago: la producción de hoy ya quedó determinada por la tasa de ayer.'],
+  ['No cambia, porque solo se movió una tasa',0,'Se movió la tasa real, que es la que mueve el gasto. Con a = 1, cada punto de tasa real resta un punto de producción.']]},
+ pc:{q:'π<sup>E</sup> = 3 %, α = 0.5 y la producción está 2 puntos bajo y<sub>e</sub>. ¿Cuánto vale la inflación?',o:[
+  ['1 %',0,'Ese resultado usaría α = 1. Con α = 0.5, una brecha de −2 resta solo 1 punto.'],
+  ['2 %',1,'π = π<sup>E</sup> + α(y − y<sub>e</sub>) = 3 + 0.5·(−2) = 2 %.'],
+  ['3 %',0,'Así sería sin brecha. Con la producción bajo y<sub>e</sub>, la inflación queda por debajo de la esperada.']]},
+ mr:{q:'La PC del próximo periodo pasa por π<sup>E</sup> = 4 %, la meta es 2 % y α = β = 1. ¿Qué producción elige el banco central?',o:[
+  ['98',0,'Con y = 98 la inflación llega a la meta en un solo periodo (π = 4 − 2 = 2 %), pero la pérdida es (−2)² = 4, el doble que en el óptimo. Con pérdida cuadrática conviene repartir el ajuste.'],
+  ['100',0,'En y<sub>e</sub> la inflación seguiría en 4 % y la pérdida sería β(4 − 2)² = 4. El banco acepta algo de recesión para bajarla.'],
+  ['99',1,'k = αβ/(1 + α²β) = 0.5, así que y<sub>1</sub> = 100 − 0.5·(4 − 2) = 99 y π<sub>1</sub> = 3 %. La pérdida es 1 + 1 = 2, la mínima posible.']]},
+ taylor:{q:'Con a = 1, α = 1 y β = 2, ¿cuánto vale el coeficiente φ de la regla r<sub>0</sub> − r<sub>S</sub> = φ(π<sub>0</sub> − π<sup>T</sup>)?',o:[
+  ['0.5',0,'0.5 corresponde a β = 1. Con β = 2, α + 1/(αβ) = 1 + 0.5 = 1.5.'],
+  ['Aproximadamente 0.67',1,'φ = 1/[a(α + 1/(αβ))] = 1/(1 · 1.5) ≈ 0.67. Un banco más averso a la inflación reacciona más.'],
+  ['2',0,'β no es el coeficiente: entra dentro de la fórmula. φ = 1/[a(α + 1/(αβ))] ≈ 0.67.']]},
+ f1:{q:'La inflación es 4 %, la meta 2 % y las expectativas son adaptativas. Si el banco deja la producción en y<sub>e</sub>, ¿qué pasa con la inflación el próximo periodo?',o:[
+  ['Baja sola hacia la meta',0,'Sin brecha negativa nada la empuja hacia abajo: con π<sup>E</sup> = 4 %, la PC pasa por 4 % en y<sub>e</sub>.'],
+  ['Se queda en 4 %',1,'π = π<sup>E</sup> + α·0 = 4 %. Con expectativas adaptativas la inflación es inercial.'],
+  ['Sube a 6 %',0,'Subiría solo con una brecha positiva. En y<sub>e</sub> la brecha es cero.']]},
+ f2:{q:'¿Por qué la MR tiene pendiente negativa en el diagrama (y, π)?',o:[
+  ['Porque, para bajar la inflación hacia la meta, el banco quiere producción bajo y<sub>e</sub>',1,'La MR une las elecciones óptimas: inflación por encima de la meta, producción por debajo de y<sub>e</sub>. Es la ecuación y − y<sub>e</sub> = −αβ(π − π<sup>T</sup>).'],
+  ['Porque más producción siempre baja la inflación',0,'En la PC ocurre lo contrario: más producción sube la inflación. La MR no describe la economía, sino la elección del banco.'],
+  ['Porque es una curva de demanda',0,'La demanda es la IS, en el diagrama (y, r). La MR es una regla de decisión del banco central.']]},
+ f3:{q:'Si β aumenta, la MR…',o:[
+  ['Se vuelve más empinada',0,'Su pendiente es −1/(αβ): al crecer β, su valor absoluto baja y la recta se aplana.'],
+  ['No cambia',0,'β entra en la pendiente de la MR, así que sí cambia.'],
+  ['Se aplana: el banco reacciona más ante la misma inflación',1,'La pendiente es −1/(αβ). Con una MR más plana, cada punto de inflación se combate con más brecha y una subida de tasa mayor, porque k = αβ/(1 + α²β) crece con β.']]},
+ f4:{q:'Con a = α = β = 1 y la inflación 2 puntos sobre la meta, ¿cuánto debe subir la tasa nominal respecto a i<sub>S</sub>?',o:[
+  ['1 punto',0,'Ese es el movimiento de la tasa real (0.5 × 2). Como la inflación esperada también subió 2 puntos, la nominal debe subir 1 + 2 = 3.'],
+  ['2 puntos',0,'Subirla lo mismo que la inflación deja la tasa real igual y no enfría la demanda.'],
+  ['3 puntos',1,'i<sub>0</sub> − i<sub>S</sub> = 1.5 × 2 = 3: un punto de tasa real más dos de inflación esperada. Es el principio de Taylor.']]},
+ f5:{q:'Un choque de demanda permanente desplaza la IS a la derecha. ¿En qué tasa real termina la economía?',o:[
+  ['En una r′<sub>S</sub> más alta',1,'La nueva IS exige una tasa mayor para dejar la producción en y<sub>e</sub>: r′<sub>S</sub> = r<sub>S</sub> + choque/a.'],
+  ['En la misma r<sub>S</sub> de antes',0,'Con la IS desplazada, r<sub>S</sub> ya no deja la producción en y<sub>e</sub>: la demanda quedaría por encima.'],
+  ['En una tasa más baja',0,'Más demanda pide una tasa más alta, no más baja, para que la producción vuelva al equilibrio.']]},
+ f6:{q:'En la trampa de deflación, ¿por qué no basta con llevar la tasa nominal al piso?',o:[
+  ['Porque el banco no quiere bajarla más',0,'Querría bajarla más, pero el piso se lo impide.'],
+  ['Porque la tasa real, i − π<sup>E</sup>, sube cuando cae la inflación esperada',1,'Con i fija en el piso, menos π<sup>E</sup> significa más tasa real: la demanda se debilita, la inflación cae más y el ciclo se repite.'],
+  ['Porque la IS deja de funcionar',0,'La IS sigue vigente: es precisamente la tasa real alta la que, a través de la IS, hunde la demanda.']]},
+ f7:{q:'Un choque de oferta positivo sube y<sub>e</sub>. ¿Qué hace el banco central?',o:[
+  ['Sube la tasa porque la producción va a crecer',0,'La producción puede crecer sin inflación porque cambió el equilibrio. Al principio la economía queda bajo y′<sub>e</sub> y la inflación cae.'],
+  ['Baja la tasa para llevar la economía al nuevo equilibrio',1,'Con la producción bajo y′<sub>e</sub>, la inflación cae bajo la meta. El banco estimula la demanda hasta el nuevo equilibrio, que tiene una r<sub>S</sub> menor (figura 3.14).'],
+  ['Nada, porque el choque es bueno',0,'La inflación se aleja de la meta y la MR se trasladó: quedarse quieto deja al banco fuera de su óptimo.']]},
+ f8:{q:'¿Por qué el banco central tiene que pronosticar?',o:[
+  ['Porque la inflación no depende de la producción',0,'Sí depende, por la PC. El pronóstico se necesita por otra razón.'],
+  ['Porque la IS cambia en cada periodo',0,'La IS solo cambia con choques de demanda. El problema es el tiempo que tarda la tasa en actuar.'],
+  ['Porque la tasa que fija hoy cambia la demanda un periodo después',1,'Con rezago, el banco decide hoy para el periodo siguiente: necesita la PC y la IS de ese periodo (sección 3.3.2).']]}
+};
+const SHK=[
+ ['Choque inflacionario','La PC sube (o baja) sin que cambie la producción.','Una sequía que encarece los alimentos o una ronda de alzas salariales.','Sube r para abrir una brecha negativa y luego la baja gradualmente a lo largo de la MR.','Con inflación inercial, eliminar inflación cuesta producción y empleo temporales.'],
+ ['Demanda temporal','La IS se desplaza un solo periodo.','Un repunte pasajero de la confianza o del gasto.','Sube r usando la IS original, porque espera que el choque desaparezca.','Aunque el choque se vaya, deja inflación que hay que desinflar.'],
+ ['Demanda permanente','La IS se queda en IS′ y cambia r<sub>S</sub>.','Una mejora duradera de la confianza o del gasto público.','Subida inicial mayor; converge a una tasa estabilizadora más alta.','Pronosticar la persistencia del choque importa tanto como pronosticar la PC.'],
+ ['Oferta permanente','Cambia y<sub>e</sub>: se redibujan todas las PC y la MR pasa a MR′.','Menor poder de negociación salarial (WS) o más productividad y competencia (PS).','Ante un choque positivo baja r y guía la economía al nuevo equilibrio.','El banco debe reconocer el nuevo equilibrio en lugar de defender el viejo.'],
+ ['Trampa de deflación','Choque negativo grande con piso en la tasa nominal.','Una caída fuerte y duradera de la demanda.','Lleva i al piso, pero la tasa real mínima, piso − π<sup>E</sup>, sube con la deflación.','Salidas: estímulo fiscal, anclar expectativas o política no convencional (capítulo 6, secciones 6.4.3 y 6.4.4).']
+];
+const PTAB=[
+ ['α · pendiente de la PC','1','Cuánto sube la inflación por cada punto de brecha. Más α: cada punto de recesión desinfla más y la MR es más plana.'],
+ ['β · aversión a la inflación','1','Peso de la inflación en la pérdida. Más β: MR más plana, reacción inicial más fuerte y regreso más rápido a la meta.'],
+ ['a · sensibilidad de la demanda','1','Fija la pendiente de la IS. Más a: basta mover menos la tasa; sin piso, las trayectorias de y y π no cambian.'],
+ ['χ · anclaje de expectativas','0','Peso de la meta en las expectativas. Con χ = 1 la inflación deja de ser inercial.'],
+ ['1/(1+δ) · peso del futuro','0','0 es el banco del capítulo 3. Valores altos describen un banco previsor que aprieta más al inicio (apéndice 3.5.2).'],
+ ['r<sub>S</sub> · tasa estabilizadora','3 %','Tasa real que deja la producción en y<sub>e</sub>. Si es baja, un choque negativo acerca la economía al piso.'],
+ ['π<sup>T</sup> · meta de inflación','2 %','Fija la altura de la MR. Una meta mayor da más margen sobre el piso (i<sub>S</sub> = r<sub>S</sub> + π<sup>T</sup>).'],
+ ['Piso de la tasa nominal','0 %','Con i ≥ piso, la tasa real mínima es piso − π<sup>E</sup>: origen de la trampa de deflación.'],
+ ['ρ · persistencia del choque','0','Fracción del choque que queda cada periodo: 0 dura un periodo, 1 es permanente.'],
+ ['Rezago','Un periodo','Con rezago, y<sub>t</sub> = A − a·r<sub>t−1</sub> (capítulo 3); sin rezago, el caso de la sección 3.3.2.'],
+ ['Política fiscal','No actúa','Si se activa, el gobierno mueve la IS solo cuando la tasa no alcanza la MR (regla PR).'],
+ ['Diagnóstico del banco','Correcto','Permite que el banco crea temporal un choque permanente, o al revés, en el periodo 0.']
+];
+function rtOn(st,t){
+ const rk=st.k==='ini'?[]:st.k==='res'?(t===0?['ch']:['re']):st.k==='dec'?['pr','el','fi']:t===0?['ch','el','fi','re']:['el','fi','re'];
+ document.querySelectorAll('#rt li').forEach(li=>li.classList.toggle('on',rk.includes(li.dataset.s)));
+}
+
+/* ---------- fórmulas (subconjunto de TeX, sin dependencias) ---------- */
+const TXS={alpha:'α',beta:'β',pi:'π',chi:'χ',delta:'δ',rho:'ρ',varepsilon:'ε',phi:'φ',Delta:'Δ',partial:'∂'};
+const TXO={cdot:['·','bo'],times:['×','bo'],Rightarrow:['⇒','re'],geq:['≥','re'],leq:['≤','re']};
+const TXP={',':'\u2009',';':'\u2005','!':'',quad:'\u2003',qquad:'\u2003\u2003'};
+function texH(src){
+ const tk=[];src.replace(/\\([a-zA-Z]+|.)|([a-zA-Z])|(\d+(?:\.\d+)?)|(\s+)|([\s\S])/g,(m,c,l,n,w,o)=>{tk.push(c!==undefined?{c}:l?{l}:n?{n}:w?{w:1}:{o});return ''});
+ let p=0;
+ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ function arg(){
+  while(tk[p]&&tk[p].w)p++;
+  if(!tk[p])return '';
+  if(tk[p].o==='{'){p++;const h=seq('}');p++;return h}
+  const a=[];atom(a);return a.map(x=>x.h).join('');
+ }
+ function raw(){
+  while(tk[p]&&tk[p].w)p++;
+  if(!tk[p]||tk[p].o!=='{')return '';
+  p++;let d=1,s='';
+  while(p<tk.length){const t=tk[p++];if(t.o==='{')d++;else if(t.o==='}'&&--d===0)break;s+=t.c!==undefined?t.c:t.l??t.n??(t.w?' ':t.o)}
+  return esc(s);
+ }
+ function atom(a){
+  const t=tk[p++],L=a[a.length-1];
+  if(t.l){a.push({h:t.l});return}
+  if(t.n){a.push({h:t.n});return}
+  if(t.o!==undefined){const o=t.o;
+   if(o==='{'){const h=seq('}');p++;a.push({h});return}
+   if(o==='-'||o==='+'){const un=!L||L.op||L.open,s=o==='-'?'−':'+';a.push({h:un?s:`<span class="bo">${s}</span>`,op:!un});return}
+   if(o==='='||o==='>'||o==='<'){a.push({h:`<span class="re">${esc(o)}</span>`,op:true});return}
+   if(o==='('||o==='['){a.push({h:o,open:true});return}
+   a.push({h:esc(o)});return;
+  }
+  const c=t.c;
+  if(c in TXP){a.push({h:TXP[c],op:L?L.op:false,open:L?L.open:true});return}
+  if(c==='big'||c==='Big'||c==='left'||c==='right'||c==='bigl'||c==='bigr')return;
+  if(c==='frac'){const n=arg(),d=arg();a.push({h:`<span class="fr"><span>${n}</span><span>${d}</span></span>`});return}
+  if(c==='text'){a.push({h:`<span class="tt">${raw()}</span>`});return}
+  if(c==='sum'){a.push({h:'<span class="bs">Σ</span>',lim:true});return}
+  if(c==='min'){a.push({h:'min',lim:true});return}
+  if(TXO[c]){a.push({h:`<span class="${TXO[c][1]}">${TXO[c][0]}</span>`,op:true});return}
+  a.push({h:TXS[c]??esc(c)});
+ }
+ function seq(stop){
+  const a=[];
+  while(p<tk.length){
+   const t=tk[p];
+   if(t.w){p++;continue}
+   if(stop&&t.o===stop)break;
+   if(t.o==='_'||t.o==='^'){
+    let sb='',sp='';
+    while(tk[p]&&(tk[p].o==='_'||tk[p].o==='^')){const k=tk[p++].o,g=arg();if(k==='_')sb=g;else sp=g}
+    const last=a.pop()||{h:''};
+    if(last.lim)a.push({h:`<span class="lm">${sp?`<span class="ls">${sp}</span>`:''}<span>${last.h}</span>${sb?`<span class="ls">${sb}</span>`:''}</span>`});
+    else a.push({h:last.h+(sb&&sp?`<span class="ss"><span>${sp}</span><span>${sb}</span></span>`:sb?`<sub>${sb}</sub>`:`<sup>${sp}</sup>`)});
+    continue;
+   }
+   atom(a);
+  }
+  return a.map(x=>x.h).join('');
+ }
+ return seq(null);
+}
+function renderTex(){document.querySelectorAll('[data-tex]').forEach(el=>{el.innerHTML=texH(el.dataset.tex);el.classList.add('tx')})}
+
+/* ---------- exploradores ---------- */
+const EX={is:{r:4,a:1,d:0},pc:{pe:4,y:99,al:1},mr:{pe:4,al:1,be:1,yt:98},taylor:{al:1,be:1,a:1}};
+const EXC={
+ is:[['r','Tasa real del periodo anterior, r<sub>t−1</sub>',0,8,0.25,'%'],['a','Sensibilidad de la demanda, a',0.5,2,0.05,''],['d','Choque de demanda (cambia A)',-3,3,0.5,'s']],
+ pc:[['pe','Inflación esperada, π<sup>E</sup>',0,6,0.25,'%'],['y','Producción, y',96,104,0.25,''],['al','Pendiente de la PC, α',0.25,2,0.05,'']],
+ mr:[['pe','Inflación esperada del próximo periodo, π<sup>E</sup>',0,6,0.25,'%'],['al','Pendiente de la PC, α',0.25,2,0.05,''],['be','Aversión a la inflación, β',0.25,4,0.05,''],['yt','Tu punto: producción elegida',95,105,0.1,'']],
+ taylor:[['al','Pendiente de la PC, α',0.25,2,0.05,''],['be','Aversión a la inflación, β',0.25,4,0.05,''],['a','Sensibilidad de la demanda, a',0.5,2,0.05,'']]
+};
+const exOut=(u,v)=>u==='%'?pc(v):u==='s'?sg(v):nf(v);
+const TSUB=s=>`<tspan font-size="10" dy="3">${s}</tspan>`;
+function exIS(){
+ const z=EX.is,A0=YE+z.a*3,A=A0+z.d,y=A-z.a*z.r,rS=(A-YE)/z.a,sh=Math.abs(z.d)>0.001;
+ const xr=[Math.min(94.5,y-1.5),Math.max(105.5,y+1.5)];
+ const it=[{k:'h',v:3,lab:RSL},{k:'v',v:YE,lab:'yₑ'},{k:'ln',f:v=>(A0-v)/z.a,c:sh?'c-isf':'c-is',lab:'IS',tc:'t-is'}];
+ if(sh){it.push({k:'ln',f:v=>(A-v)/z.a,c:'c-is',lab:'IS′',tc:'t-is',lo:1});it.push({k:'h',v:rS,lab:RSL2})}
+ it.push({k:'h',v:z.r,c:'c-int',lab:Math.abs(z.r-3)>0.6&&Math.abs(z.r-rS)>0.6?'r'+TSUB('t−1'):'',tc:'t-mr'});
+ it.push({k:'pt',x:y,y:z.r,c:'p-cur',r:7,lab:'y = '+nf(y)});
+ plot($('ex-is-g'),260,xr,[-1,9],{yl:'r',xl:'y',items:it});
+ const gap=y-YE,stn=z.r>rS+0.005?'restrictiva':z.r<rS-0.005?'expansiva':'neutral';
+ $('ex-is-ro').innerHTML=`<p class="f">y<sub>t</sub> = A − a·r<sub>t−1</sub> = ${nf(A)} − ${nf(z.a)}·${np(z.r)} = <b>${nf(y)}</b></p><p>Brecha de producción: <b>${sg(gap)}\u00a0%</b>. Con esta IS, la tasa estabilizadora es r<sub>S</sub> = (A − y<sub>e</sub>)/a = ${pc(rS)}, así que la tasa elegida es <b>${stn}</b>.</p><p>${sh?`El choque de demanda movió la IS a IS′: para devolver la producción a y<sub>e</sub>, la tasa tendría que ir a r′<sub>S</sub> = ${pc(rS)}.`:'Prueba a subir a: la IS se aplana y cada punto de tasa mueve más la producción.'}</p>`;
+}
+function exPC(){
+ const z=EX.pc,pi=z.pe+z.al*(z.y-YE),gap=z.y-YE;
+ const yr=[Math.min(-2,pi-1),Math.max(8,pi+1)];
+ const it=[{k:'h',v:2,lab:'πᵀ'},{k:'v',v:YE,lab:'yₑ'}];
+ if(Math.abs(z.pe-2)>0.001)it.push({k:'ln',f:v=>2+z.al*(v-YE),c:'c-pcf',lab:'PC(πᴱ=πᵀ)',tc:'t-pc',lo:1});
+ it.push({k:'ln',f:v=>z.pe+z.al*(v-YE),c:'c-pc',lab:`PC(πᴱ=${nf(z.pe)})`,tc:'t-pc'});
+ it.push({k:'v',v:z.y});
+ it.push({k:'pt',x:YE,y:z.pe,c:'p-old',r:5,lab:'πᴱ',dx:-8,anc:'end'});
+ it.push({k:'pt',x:z.y,y:pi,c:'p-cur',r:7,lab:'π = '+nf(pi)});
+ plot($('ex-pc-g'),260,[94.5,105.5],yr,{yl:'π',xl:'y',items:it});
+ const s1=Math.abs(gap)<0.005?'Sin brecha, la inflación es justo la esperada.':gap>0?'La producción por encima de y<sub>e</sub> empuja la inflación sobre la esperada.':'La producción por debajo de y<sub>e</sub> deja la inflación bajo la esperada.';
+ $('ex-pc-ro').innerHTML=`<p class="f">π = π<sup>E</sup> + α(y − y<sub>e</sub>) = ${nf(z.pe)} + ${nf(z.al)}·${np(gap)} = <b>${pc(pi)}</b></p><p>${s1}</p><p>Inercia: con expectativas adaptativas, la PC del próximo periodo pasará por π<sup>E</sup> = ${pc(pi)}. Si la producción vuelve a y<sub>e</sub>, la inflación se quedará en ${pc(pi)}.</p>`;
+}
+function exMR(){
+ const z=EX.mr,k=z.al*z.be/(1+z.al*z.al*z.be),yO=YE-k*(z.pe-2),pO=z.pe+z.al*(yO-YE),pT=z.pe+z.al*(z.yt-YE);
+ const L=(y,p)=>(y-YE)**2+z.be*(p-2)**2,LO=L(yO,pO),LT=L(z.yt,pT),at=Math.abs(z.yt-yO)<0.06;
+ const it=[{k:'h',v:2,lab:'πᵀ'},{k:'v',v:YE,lab:'yₑ'},{k:'ln',f:v=>2-(v-YE)/(z.al*z.be),c:'c-mr',lab:'MR',tc:'t-mr'},{k:'ln',f:v=>z.pe+z.al*(v-YE),c:'c-pc',lab:`PC(πᴱ=${nf(z.pe)})`,tc:'t-pc',lo:1}];
+ if(LO>1e-4)it.push({k:'el',cx:YE,cy:2,rx:Math.sqrt(LO),ry:Math.sqrt(LO/z.be),c:'c-el'});
+ if(!at&&LT>1e-4)it.push({k:'el',cx:YE,cy:2,rx:Math.sqrt(LT),ry:Math.sqrt(LT/z.be),c:'c-el2'});
+ it.push({k:'pt',x:YE,y:2,c:'p-old',r:5,lab:'Dicha',dy:18});
+ it.push({k:'pt',x:yO,y:pO,c:'p-tgt',r:6,lab:'Óptimo',dx:-10,anc:'end'});
+ if(!at)it.push({k:'pt',x:z.yt,y:pT,c:'p-cur',r:7,lab:'Tu punto'});
+ plot($('ex-mr-g'),300,[94.5,105.5],[-1,8],{yl:'π',xl:'y',items:it});
+ $('ex-mr-ro').innerHTML=`<p class="f">Tu punto: y = ${nf(z.yt)}, π = ${pc(pT)} → L = ${nf((z.yt-YE)**2)} + ${nf(z.be)}·${nf((pT-2)**2)} = <b>${nf(LT)}</b></p><p class="f">Óptimo: y = ${nf(yO)}, π = ${pc(pO)} → L = <b>${nf(LO)}</b></p><p>${at?'<b>Estás en el óptimo.</b> La elipse de pérdida toca la PC en un solo punto (tangencia), y ese punto está sobre la MR.':`Tu punto cuesta ${nf(LT-LO)} más que el óptimo. Muévelo hacia y = ${nf(yO)}: ahí la elipse más pequeña posible toca la PC.`}</p><p>k = αβ/(1 + α²β) = ${nf(k)}; pendiente de la MR: −1/(αβ) = ${nf(-1/(z.al*z.be))}.</p>`;
+}
+function exTY(){
+ const z=EX.taylor,k=z.al*z.be/(1+z.al*z.al*z.be),phi=k/z.a,top=Math.max(6,(1+phi)*4*1.08);
+ const it=[{k:'ln',f:x=>x,c:'c-gd',lab:'pendiente 1',tc:'t-gd'},{k:'ln',f:x=>(1+phi)*x,c:'c-nom',lab:'i − i'+TSUB('S'),tc:'t-mr'},{k:'ln',f:x=>phi*x,c:'c-mr',lab:'r − r'+TSUB('S'),tc:'t-mr',lo:-1}];
+ it.push({k:'v',v:2},{k:'pt',x:2,y:2*phi,c:'p-tgt',r:6,lab:nf(2*phi)},{k:'pt',x:2,y:2*(1+phi),c:'p-cur',r:7,lab:nf(2*(1+phi))});
+ plot($('ex-taylor-g'),260,[0,4],[0,top],{yl:'pp',xl:'',xt:[0,1,2,3,4],items:it});
+ $('ex-taylor-ro').innerHTML=`<p class="f">φ = 1/[a(α + 1/(αβ))] = 1/[${nf(z.a)}·(${nf(z.al)} + ${nf(1/(z.al*z.be))})] = <b>${nf(phi)}</b></p><p class="f">Coeficiente nominal: 1 + φ = <b>${nf(1+phi)}</b></p><p>Si la inflación supera la meta en 2 puntos, la tasa real sube ${nf(2*phi)} y la nominal ${nf(2*(1+phi))}. La nominal se mueve más que la inflación: principio de Taylor.${Math.abs(z.a-1)>0.001?' Con otra a cambia la tasa necesaria, pero no la producción elegida.':''}</p>`;
+}
+const EXD={is:exIS,pc:exPC,mr:exMR,taylor:exTY};
+function buildEx(){
+ for(const id in EXC){
+  $(`ex-${id}-c`).innerHTML=EXC[id].map(c=>`<div class="fld"><div class="rowl"><label for="ex-${id}-${c[0]}">${c[1]}</label><output id="ex-${id}-${c[0]}-o"></output></div><input type="range" id="ex-${id}-${c[0]}" data-x="${id}" data-k="${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${EX[id][c[0]]}"></div>`).join('');
+  EXC[id].forEach(c=>{$(`ex-${id}-${c[0]}-o`).textContent=exOut(c[5],EX[id][c[0]])});
+ }
+}
+
+/* ---------- contenido generado ---------- */
+function build2(){
+ $('shk').innerHTML=SHK.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+ $('ptab').innerHTML=PTAB.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+ $('gl').innerHTML=Object.values(GL).map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('');
+ $('route').innerHTML=MODS.map((m,i)=>`<li><a href="#${m[0]}"><span class="n">${i+1}</span><b>${m[1]}</b><small>${m[2]}</small></a></li>`).join('');
+ $('fq').innerHTML=FQ.map((id,i)=>`<div class="mcq" data-mcq="${id}" data-n="${i+1}"></div>`).join('');
+ document.querySelectorAll('[data-nav]').forEach(el=>{const i=MODS.findIndex(m=>m[0]===el.dataset.nav),p=MODS[i-1],n=MODS[i+1];el.innerHTML=(p?`<a class="btn" href="#${p[0]}">← ${p[1]}</a>`:'')+(n?`<a class="btn nx" href="#${n[0]}">Siguiente: ${n[1]} →</a>`:`<a class="btn nx" href="#inicio">Volver a la orientación</a>`)});
+}
+function mcq(el){
+ const id=el.dataset.mcq,z=QZ[id],a=QA[id],c=z.o.findIndex(x=>x[1]);
+ let h=(el.dataset.n?`<p class="qn">Pregunta ${el.dataset.n} de ${FQ.length}</p>`:'')+`<p class="q">${z.q}</p><div class="opts">${z.o.map((x,j)=>`<button type="button" data-q="${id}" data-o="${j}"${a!==undefined?` disabled class="${j===c?'ok':j===a?'no':''}"`:''}>${x[0]}</button>`).join('')}</div>`;
+ if(a!==undefined){
+  h+=a===c?`<p class="fb"><b class="okt">Correcto.</b> ${z.o[a][2]}</p>`:`<p class="fb"><b class="not">No.</b> ${z.o[a][2]}</p><p class="fb"><b>Respuesta correcta: ${z.o[c][0]}.</b> ${z.o[c][2]}</p>`;
+  h+=`<button type="button" class="lnk" data-rq="${id}">Intentar de nuevo</button>`;
+ }
+ el.innerHTML=h;
+}
+function fqScore(){
+ const done=FQ.filter(i=>QA[i]!==undefined),ok=done.filter(i=>QZ[i].o[QA[i]][1]).length;
+ $('fq-s').textContent=!done.length?'':done.length<FQ.length?`Llevas ${done.length} de ${FQ.length} respondidas, ${ok} correctas.`:`Resultado: ${ok} de ${FQ.length} correctas.${ok<FQ.length?' Las ideas clave de arriba enlazan al módulo de cada tema.':''}`;
+}
+
+/* ---------- navegación ---------- */
+function show(m){
+ mod=m;if(!VIS.includes(m))VIS.push(m);
+ document.querySelectorAll('section[data-m]').forEach(v=>{v.hidden=v.dataset.m!==m});
+ const bar=$('mbar');
+ bar.innerHTML=MODS.map((x,i)=>`<a href="#${x[0]}"${x[0]===m?' aria-current="page"':VIS.includes(x[0])?' class="v"':''}><span class="n">${i+1}</span>${x[1]}<span class="ck" aria-hidden="true"></span></a>`).join('');
+ const cur=bar.querySelector('[aria-current]');
+ if(cur){const wr=bar.getBoundingClientRect(),cr=cur.getBoundingClientRect();bar.scrollLeft+=cr.left-wr.left-(wr.width-cr.width)/2}
+ if(m==='laboratorio')draw();else{stop();cancelAnimationFrame(af)}
+ if(EXD[m])EXD[m]();
+ save();
+}
+function goTo(id){
+ let m=id,target=null;
+ if(!MODS.some(x=>x[0]===id)){const el=id&&document.getElementById(id),v=el&&el.closest('section[data-m]');if(!v)return;m=v.dataset.m;target=el}
+ const changed=m!==mod;
+ hidePop();
+ if(changed)show(m);
+ if(target)target.scrollIntoView({behavior:changed||RM.matches?'auto':'smooth',block:'start'});
+ else if(changed){scrollTo(0,0);const h=$('h-'+m);if(h)h.focus({preventScroll:true})}
+}
+
+/* ---------- arranque ---------- */
+function start(d){
+ d=d||{};
+ let st=d.P?d:null;
+ if(!st){try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){st=null}}
+ build();build2();buildEx();renderTex();
+ if(st&&st.P){
+  P={...DEF,...st.P};cmp=CMP.some(c=>c.id===st.cmp)?st.cmp:'tipo';
+  if(typeof st.quiz==='boolean')quiz=st.quiz;
+  if(ESC.some(e=>e.id===st.last))last=st.last;
+  if(st.math===false)$('st-md').open=false;
+  s=st.s|0;
+ }else{P={...DEF};s=1}
+ if(st){
+  if(Array.isArray(st.vis))VIS=st.vis.filter(v=>MODS.some(m=>m[0]===v));
+  if(st.qa&&typeof st.qa==='object')for(const k in st.qa)if(QZ[k]&&Number.isInteger(st.qa[k])&&st.qa[k]>=0&&st.qa[k]<QZ[k].o.length)QA[k]=st.qa[k];
+ }
+ const lastMod=st&&MODS.some(m=>m[0]===st.mod)?st.mod:null;
+ recompute();
+ if(d.ref){ref=d.ref;R=ranges()}
+ document.querySelectorAll('[data-mcq]').forEach(mcq);fqScore();
+ story();analysis();writeCtl();
+ show(d.P&&lastMod?lastMod:'inicio');
+ if(!d.P&&lastMod&&lastMod!=='inicio'){const b=$('b-cont'),i=MODS.findIndex(m=>m[0]===lastMod);b.hidden=false;b.href='#'+lastMod;b.textContent=`Continuar donde lo dejaste: ${MODS[i][1]}`}
+ const onCtl=e=>{if(!e.target.matches('input'))return;stop();readCtl();if(e.target.name==='dur')P.pers=+e.target.value;recompute();render()};
+ for(const b of ['c-shock','c-env','c-adv']){$(b).addEventListener('input',onCtl);$(b).addEventListener('change',onCtl)}
+ $('caso').addEventListener('change',e=>{if(e.target.value)loadEsc(e.target.value)});
+ $('b-reset').addEventListener('click',()=>loadEsc(last));
+ $('cmp-s').addEventListener('change',e=>{cmp=e.target.value;analysis();save()});
+ $('b-prev').addEventListener('click',()=>{stop();go(s-1)});
+ $('b-next').addEventListener('click',()=>{stop();next()});
+ $('b-ini').addEventListener('click',()=>{stop();go(0)});
+ $('b-play').addEventListener('click',play);
+ $('paso').addEventListener('input',e=>{stop();go(+e.target.value)});
+ $('quiz-on').addEventListener('change',e=>{quiz=e.target.checked;qOpen=null;story();save()});
+ $('st-md').addEventListener('toggle',save);
+ $('quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b||qOpen===null||qOpen in ANS)return;ANS[qOpen]=+b.dataset.o;story();$('b-next').focus()});
+ $('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;loadEsc(b.dataset.e);goTo('lab')});
+ $('b-ref').addEventListener('click',()=>{
+  const T=S.T,pre=(f,v)=>[v,v,...T.map(f)],M=metr(S,P),e=matchEsc();
+  ref={l:(e?e.n:'escenario propio')+` (α ${nf(P.alpha)}, β ${nf(P.beta)}, a ${nf(P.a)}, χ ${nf(P.chi)})`,pi:pre(q=>q.pi,P.piT),y:pre(q=>q.y,YE),r:pre(q=>q.r,P.rS),i:pre(q=>q.i,P.rS+P.piT),m:{...M,est:M.div?'diverge':M.te===null?`> ${N}`:String(M.te)}};
+  R=ranges();draw();analysis();
+ });
+ $('b-noref').addEventListener('click',()=>{ref=null;R=ranges();draw();analysis()});
+ $('ex-mr-opt').addEventListener('click',()=>{const z=EX.mr,k=z.al*z.be/(1+z.al*z.al*z.be);z.yt=YE-k*(z.pe-2);$('ex-mr-yt').value=z.yt;$('ex-mr-yt-o').textContent=nf(z.yt);exMR()});
+ $('fq-r').addEventListener('click',()=>{FQ.forEach(i=>delete QA[i]);document.querySelectorAll('#fq [data-mcq]').forEach(mcq);fqScore();save()});
+ document.addEventListener('input',e=>{const x=e.target.dataset&&e.target.dataset.x;if(!x)return;const k=e.target.dataset.k,c=EXC[x].find(z=>z[0]===k);EX[x][k]=+e.target.value;$(`ex-${x}-${k}-o`).textContent=exOut(c[5],EX[x][k]);EXD[x]()});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){hidePop();return}
+  if(mod!=='laboratorio'||e.target.closest('input,select,textarea,summary'))return;
+  if(e.key==='ArrowRight'){stop();next()}else if(e.key==='ArrowLeft'){stop();go(s-1)}
+ });
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a){e.preventDefault();goTo(decodeURIComponent(a.getAttribute('href').slice(1)));return}
+  const qb=e.target.closest('button[data-q]');
+  if(qb){const id=qb.dataset.q;if(QA[id]===undefined){QA[id]=+qb.dataset.o;mcq(qb.closest('[data-mcq]'));fqScore();save()}return}
+  const rq=e.target.closest('button[data-rq]');
+  if(rq){const id=rq.dataset.rq,el=rq.closest('[data-mcq]');delete QA[id];mcq(el);fqScore();save();el.querySelector('button')?.focus();return}
+  const b=e.target.closest('.g');if(b){showPop(b);return}
+  if(!e.target.closest('#pop'))hidePop();
+ });
+ document.addEventListener('mouseover',e=>{const b=e.target.closest('.g');if(b&&b!==gcur)showPop(b)});
+ document.addEventListener('mouseout',e=>{const b=e.target.closest('.g');if(b&&!b.contains(e.relatedTarget))hidePop()});
+ document.addEventListener('focusin',e=>{const b=e.target.closest('.g');if(b)showPop(b);else if(!e.target.closest('#pop'))hidePop()});
+ addEventListener('scroll',()=>{if(gcur)showPop(gcur)},{passive:true});
+ const ro=new ResizeObserver(es=>{for(const en of es){const x=en.target.dataset.ex;if(x){if(mod===x)EXD[x]()}else draw()}});
+ ro.observe($('fig'));ro.observe($('traj'));document.querySelectorAll('[data-ex]').forEach(el=>ro.observe(el));
+ window.claude?.hot?.snapshot?.(()=>({P,s,cmp,ref,quiz,last,mod,vis:VIS,qa:QA}));
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
